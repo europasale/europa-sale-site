@@ -9,7 +9,19 @@
     .es-route-pending footer{visibility:hidden}
     .es-route-loader{display:none}
     .es-route-pending .es-route-loader{display:block;padding:15vh 24px;text-align:center;color:#79716c;font:14px/1.5 Arial,sans-serif;letter-spacing:.02em}
-  </style>
+  
+    /* EUROPA SALE — compact explanation for private reconciliation marks */
+    .es-mark-info{display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;margin-left:4px;border:0;border-radius:50%;background:transparent;color:var(--rose);font-size:17px;font-weight:400;vertical-align:middle;cursor:pointer;padding:0;line-height:1}
+    .es-mark-info:hover{background:#f4e9e8}
+    .es-mark-info:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+    .es-mark-explanation[popover]{position:fixed;inset:0;margin:auto;width:min(440px,calc(100vw - 32px));height:max-content;max-height:calc(100dvh - 36px);overflow:auto;padding:24px 26px;border:1px solid var(--line);background:var(--paper);color:var(--text);box-shadow:0 16px 55px rgba(36,33,31,.18);font-family:inherit}
+    .es-mark-explanation::backdrop{background:rgba(36,33,31,.25)}
+    .es-mark-popover-head{display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line);padding-bottom:12px}
+    .es-mark-popover-head strong{font-size:18px;font-weight:500}
+    .es-mark-popover-head button{border:0;background:none;font-size:26px;line-height:1;cursor:pointer;color:var(--muted);padding:4px 8px}
+    .es-mark-explanation p{font-size:14px;line-height:1.7;color:var(--muted);margin:16px 0 0}
+    @media(max-width:600px){.es-mark-explanation[popover]{padding:22px 20px}.es-mark-explanation p{font-size:13px}}
+</style>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="referrer" content="no-referrer" />
   <meta name="theme-color" content="#f8f3f1" />
@@ -1930,7 +1942,7 @@
           </div>
           <span id="es-marks-status" class="es-marks-status" role="status" aria-live="polite"></span>
         </div>
-        <p class="es-marks-help">«Моя отметка» — только для вас: отмечайте фактически полученные вещи. Галочка не меняет учёт EUROPA SALE. Если указан номер посылки, по учёту администратора вещь считается полученной независимо от вашей отметки.</p>
+        
         <div class="mobile-controls">
           <div class="mobile-count" id="mobile-count-label">Загрузка…</div>
           <div class="mobile-pagination" id="mobile-pagination"></div>
@@ -1946,7 +1958,7 @@
             <colgroup>
               <col style="width:8%"><col style="width:10%"><col style="width:21%"><col style="width:7%"><col style="width:6%"><col style="width:7%"><col style="width:9%"><col style="width:11%"><col style="width:11%"><col style="width:10%">
             </colgroup>
-            <thead><tr><th>Ссылка</th><th>Размер / цвет</th><th>Товар / модель</th><th class="num">Цена €</th><th class="num">Орг %</th><th class="num">Курс</th><th class="num">Итого, ₽</th><th>Дата выкупа</th><th>Номер посылки</th><th>Моя отметка</th></tr></thead>
+            <thead><tr><th>Ссылка</th><th>Размер / цвет</th><th>Товар / модель</th><th class="num">Цена €</th><th class="num">Орг %</th><th class="num">Курс</th><th class="num">Итого, ₽</th><th>Дата выкупа</th><th>Номер посылки</th><th>Моя отметка <button type="button" class="es-mark-info" popovertarget="es-mark-explanation" aria-label="Пояснение к личной отметке" title="Что означает моя отметка?">ⓘ</button></th></tr></thead>
             <tbody id="table-body"></tbody>
           </table>
         </div>
@@ -2789,7 +2801,7 @@ function render(filter=''){
           <span class="mobile-meta-item">${metaIcon('parcel')}<span>Посылка: ${escapeHtml(r.parcel || '—')}</span></span>
           ${link}
         </div>
-        <div class="es-marked-card"><small>Моя отметка · только для себя</small>${esMarksInput(r)}</div>
+        <div class="es-marked-card"><small>Моя отметка · только для себя <button type="button" class="es-mark-info" popovertarget="es-mark-explanation" aria-label="Пояснение к личной отметке" title="Что означает моя отметка?">ⓘ</button></small>${esMarksInput(r)}</div>
       </article>`;
     }).join('');
   }
@@ -5981,5 +5993,9 @@ for(const name of ['current','old'])document.getElementById('xlsx-drop-'+name).a
  if(event.key==='Enter'||event.key===' '){event.preventDefault();document.getElementById('xlsx-input-'+name).click();}
 });
 </script>
+<div id="es-mark-explanation" class="es-mark-explanation" popover="auto" role="note" aria-label="О личной отметке">
+  <div class="es-mark-popover-head"><strong>Моя отметка</strong><button type="button" popovertarget="es-mark-explanation" popovertargetaction="hide" aria-label="Закрыть подсказку">×</button></div>
+  <p>«Моя отметка» — только для вас: отмечайте фактически полученные вещи. Галочка не меняет учёт EUROPA SALE. Если указан номер посылки, по учёту администратора вещь считается полученной независимо от вашей отметки.</p>
+</div>
 </body>
 </html>
