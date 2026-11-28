@@ -1035,6 +1035,21 @@
 }
 
 
+    /* Personal-only receipt marks, independent of administrator parcel accounting. */
+    .es-marks-tools{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:14px 0 15px}
+    .es-marks-filter{display:flex;flex-wrap:wrap;gap:6px}
+    .es-marks-filter button{appearance:none;border:1px solid var(--line);background:transparent;color:var(--text);font:inherit;font-size:12px;padding:10px 14px;min-height:40px;cursor:pointer}
+    .es-marks-filter button.active{background:var(--black);border-color:var(--black);color:#fff}
+    .es-marks-help{font-size:12px;line-height:1.65;color:var(--muted);margin:0 0 16px;max-width:950px}
+    .es-marks-status{font-size:12px;line-height:1.5;color:var(--muted);min-height:18px}
+    .es-marks-status.error{color:#a33f4e}
+    .es-mark-label{display:inline-flex;align-items:center;gap:8px;font-size:12px;cursor:pointer;line-height:1.4;color:var(--text)}
+    .es-mark-label input{width:17px;height:17px;margin:0;accent-color:var(--rose);cursor:pointer;flex:0 0 auto}
+    .es-mark-label input:disabled{cursor:wait;opacity:.55}
+    .es-marked-card{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0 0;margin-top:12px;border-top:1px solid var(--line-soft)}
+    .es-marked-card small{font-size:11px;line-height:1.4;color:var(--muted)}
+    @media(max-width:860px){.es-marks-tools{align-items:flex-start;flex-direction:column}.es-marks-help{font-size:11px}.es-marked-card{padding-top:13px}}
+
     /* My parcels: shares the existing authenticated reconciliation, no global parcel data. */
     .es-account-sections{display:flex;gap:26px;border-bottom:1px solid var(--line);margin:10px 0 24px}
     .es-account-sections button{appearance:none;border:0;border-bottom:2px solid transparent;background:none;padding:14px 0;color:var(--muted);font:inherit;font-size:15px;cursor:pointer}
@@ -1907,6 +1922,15 @@
         </div>
 
         <div id="account-reconciliation-panel">
+        <div class="es-marks-tools">
+          <div class="es-marks-filter" id="es-marks-filter" role="group" aria-label="Фильтр личных отметок">
+            <button type="button" data-es-marks-filter="all" class="active" aria-pressed="true">Все</button>
+            <button type="button" data-es-marks-filter="unmarked" aria-pressed="false">Не отмечено</button>
+            <button type="button" data-es-marks-filter="marked" aria-pressed="false">Отмечено</button>
+          </div>
+          <span id="es-marks-status" class="es-marks-status" role="status" aria-live="polite"></span>
+        </div>
+        <p class="es-marks-help">«Моя отметка» — только для вас: отмечайте фактически полученные вещи. Галочка не меняет учёт EUROPA SALE. Если указан номер посылки, по учёту администратора вещь считается полученной независимо от вашей отметки.</p>
         <div class="mobile-controls">
           <div class="mobile-count" id="mobile-count-label">Загрузка…</div>
           <div class="mobile-pagination" id="mobile-pagination"></div>
@@ -1920,9 +1944,9 @@
         <div class="table-wrap">
           <table aria-label="Сверка">
             <colgroup>
-              <col style="width:9%"><col style="width:12%"><col style="width:25%"><col style="width:8%"><col style="width:7%"><col style="width:7%"><col style="width:10%"><col style="width:11%"><col style="width:11%">
+              <col style="width:8%"><col style="width:10%"><col style="width:21%"><col style="width:7%"><col style="width:6%"><col style="width:7%"><col style="width:9%"><col style="width:11%"><col style="width:11%"><col style="width:10%">
             </colgroup>
-            <thead><tr><th>Ссылка</th><th>Размер / цвет</th><th>Товар / модель</th><th class="num">Цена €</th><th class="num">Орг %</th><th class="num">Курс</th><th class="num">Итого, ₽</th><th>Дата выкупа</th><th>Номер посылки</th></tr></thead>
+            <thead><tr><th>Ссылка</th><th>Размер / цвет</th><th>Товар / модель</th><th class="num">Цена €</th><th class="num">Орг %</th><th class="num">Курс</th><th class="num">Итого, ₽</th><th>Дата выкупа</th><th>Номер посылки</th><th>Моя отметка</th></tr></thead>
             <tbody id="table-body"></tbody>
           </table>
         </div>
@@ -2439,6 +2463,62 @@ let currentReconciliationKind = 'current';
 let mobilePage = 1;
 const MOBILE_PAGE_SIZE = 10;
 const productImageCache = new Map();
+// Personal marks are isolated by authenticated user, reconciliation and order ID.
+let esMarks=new Set();
+let esMarksFilter='all';
+let esMarksReady=false;
+let esMarksBusy=new Set();
+let esMarksRevision=0;
+function esMarkKey(order){return order?.id===null || order?.id===undefined ? '' : String(order.id);}
+function esMarkEligible(order){return order?.kind==='product' && !!esMarkKey(order);}
+function esMarksStatus(message='',error=false){const el=document.getElementById('es-marks-status');if(el){el.textContent=message;el.classList.toggle('error',error);}}
+function esMarksInput(order){
+ if(!esMarkEligible(order))return '<span style="color:var(--muted);font-size:11px">—</span>';
+ const id=esMarkKey(order),checked=esMarks.has(id);
+ return `<label class="es-mark-label"><input type="checkbox" data-es-mark-id="${escapeHtml(id)}" aria-label="Моя отметка: ${escapeHtml(order.model||'товар')}" ${checked?'checked':''} ${(!esMarksReady||esMarksBusy.has(id))?'disabled':''}><span>${checked?'Отмечено':'Отметить'}</span></label>`;
+}
+async function esLoadMarks(userId,kind){
+ const revision=++esMarksRevision;
+ esMarksReady=false;esMarks=new Set();esMarksBusy.clear();esMarksStatus('Загружаем личные отметки…');
+ const {data,error}=await supabaseClient.from('client_personal_marks').select('order_id').eq('user_id',userId).eq('reconciliation_kind',kind).eq('marked',true).limit(10000);
+ if(revision!==esMarksRevision||currentSession?.user?.id!==userId||currentReconciliationKind!==kind)return;
+ if(error){esMarksStatus('Личные отметки недоступны. Проверьте установку SQL.',true);console.error('Personal marks load error:',error);return;}
+ esMarks=new Set((data||[]).map(row=>String(row.order_id)));
+ esMarksReady=true;esMarksStatus('Отмечено для себя: '+esMarks.size);
+}
+async function esToggleMark(input){
+ const id=String(input.dataset.esMarkId||'');
+ const order=rows.find(r=>esMarkKey(r)===id);
+ if(!esMarksReady||!esMarkEligible(order)||esMarksBusy.has(id))return;
+ const userId=currentSession?.user?.id,kind=currentReconciliationKind,revision=esMarksRevision;
+ if(!userId)return;
+ const checked=input.checked;
+ esMarksBusy.add(id);esMarksStatus('Сохраняем отметку…');
+ // Optimistic update; revert on request failure.
+ if(checked)esMarks.add(id);else esMarks.delete(id);
+ render(document.getElementById('search')?.value||'');
+ try{
+   const query=supabaseClient.from('client_personal_marks');
+   const {error}=checked
+     ?await query.upsert({user_id:userId,reconciliation_kind:kind,order_id:id,marked:true,updated_at:new Date().toISOString()},{onConflict:'user_id,reconciliation_kind,order_id'})
+     :await query.delete().eq('user_id',userId).eq('reconciliation_kind',kind).eq('order_id',id);
+   if(error)throw error;
+   if(revision===esMarksRevision)esMarksStatus('Отмечено для себя: '+esMarks.size);
+ }catch(error){
+   if(revision===esMarksRevision){if(checked)esMarks.delete(id);else esMarks.add(id);esMarksStatus('Не удалось сохранить отметку. Попробуйте ещё раз.',true);}
+   console.error('Personal mark save error:',error);
+ }finally{
+   if(revision===esMarksRevision){esMarksBusy.delete(id);render(document.getElementById('search')?.value||'');}
+ }
+}
+document.getElementById('account-reconciliation-panel').addEventListener('change',event=>{
+ const input=event.target.closest('input[data-es-mark-id]');if(input)void esToggleMark(input);
+});
+document.querySelectorAll('[data-es-marks-filter]').forEach(btn=>btn.addEventListener('click',()=>{
+ esMarksFilter=btn.dataset.esMarksFilter;
+ document.querySelectorAll('[data-es-marks-filter]').forEach(b=>{const active=b===btn;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});
+ mobilePage=1;render(document.getElementById('search')?.value||'');
+}));
 
 function escapeHtml(value){
   return String(value ?? '')
@@ -2641,7 +2721,7 @@ function render(filter=''){
   const q=String(filter || '').trim().toLowerCase();
   const filtered=rows.filter(r=>[
     r.link,r.size,r.model,r.price,r.org,r.rate,r.total,r.date,r.parcel
-  ].join(' ').toLowerCase().includes(q));
+  ].join(' ').toLowerCase().includes(q) && (esMarksFilter==='all' || (esMarkEligible(r) && (esMarksFilter==='marked'?esMarks.has(esMarkKey(r)):!esMarks.has(esMarkKey(r))))));
 
   const isMobile=window.matchMedia('(max-width:860px)').matches;
   const totalPages=Math.max(1,Math.ceil(filtered.length/MOBILE_PAGE_SIZE));
@@ -2658,7 +2738,7 @@ function render(filter=''){
       ? 'По вашему запросу ничего не найдено.'
       : 'Пока в сверке нет позиций.';
 
-    tbody.innerHTML=`<tr><td colspan="9" style="padding:34px 18px;text-align:center;color:var(--muted)">${escapeHtml(message)}</td></tr>`;
+    tbody.innerHTML=`<tr><td colspan="10" style="padding:34px 18px;text-align:center;color:var(--muted)">${escapeHtml(message)}</td></tr>`;
     cards.innerHTML=`<div class="mobile-empty">${escapeHtml(message)}</div>`;
   }else{
     tbody.innerHTML=data.map(r=>{
@@ -2676,6 +2756,7 @@ function render(filter=''){
         <td class="num total">${formatRub(r.total)}</td>
         <td class="date">${escapeHtml(formatDate(r.date))}</td>
         <td class="parcel">${escapeHtml(r.parcel || '—')}</td>
+        <td>${esMarksInput(r)}</td>
       </tr>`;
     }).join('');
 
@@ -2708,6 +2789,7 @@ function render(filter=''){
           <span class="mobile-meta-item">${metaIcon('parcel')}<span>Посылка: ${escapeHtml(r.parcel || '—')}</span></span>
           ${link}
         </div>
+        <div class="es-marked-card"><small>Моя отметка · только для себя</small>${esMarksInput(r)}</div>
       </article>`;
     }).join('');
   }
@@ -2741,6 +2823,7 @@ function resetAccountOrdersCache(){
   accountLoadedForUserId=null;
   accountLoadedAt=0;
   rows=[];
+  ++esMarksRevision;esMarks=new Set();esMarksReady=false;esMarksBusy.clear();esMarksStatus('');
   mobilePage=1;
   resetMyParcels();
   setAccountOrdersBusy(false);
@@ -2788,6 +2871,8 @@ async function loadMyOrders(force=false){
       if(!stillCurrent()) return;
 
       rows=sortReconciliationNewestFirst(data.orders.map(normalizeOrder));
+      await esLoadMarks(userId,kind);
+      if(!stillCurrent())return;
       mobilePage=1;
       // Empty replies are never cached as a completed reconciliation.
       accountLoadedForUserId=rows.length?loadKey:null;
@@ -2821,7 +2906,7 @@ async function loadMyOrders(force=false){
       if(mobileCount) mobileCount.textContent='Сверка не загружена';
       const body=document.getElementById('table-body');
       const cards=document.getElementById('cards');
-      if(body) body.innerHTML=`<tr><td colspan="9" style="padding:34px 18px;text-align:center;color:var(--muted)">${escapeHtml(message)}</td></tr>`;
+      if(body) body.innerHTML=`<tr><td colspan="10" style="padding:34px 18px;text-align:center;color:var(--muted)">${escapeHtml(message)}</td></tr>`;
       if(cards) cards.innerHTML=`<div class="mobile-empty">${escapeHtml(message)}</div>`;
     }finally{
       if(accountActiveRequest===request){
@@ -2848,6 +2933,7 @@ document.querySelectorAll('[data-reconciliation]').forEach(btn=>{
     const kind=btn.dataset.reconciliation==='old' ? 'old' : 'current';
     if(kind===currentReconciliationKind) return;
     currentReconciliationKind=kind;
+    ++esMarksRevision;esMarks=new Set();esMarksReady=false;esMarksBusy.clear();
     esSaveAccountWorkspace();
     accountLoadedForUserId=null;
     rows=[];
