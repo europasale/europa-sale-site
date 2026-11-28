@@ -1304,6 +1304,30 @@
   #view-admin #ap-content .ap-select,#view-admin #ap-content .ap-notify-unavailable{margin:8px 0 12px}
   #admin-debtors-panel .es-debtors-scroll{max-height:60vh;max-height:60dvh}
  }
+
+/* EUROPA SALE · Nonintrusive news in reconciliation */
+#view-account .es-whatsnew-entry{display:inline-flex;align-items:center;gap:9px;margin-top:13px;padding:7px 0;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--text);font-size:13px;cursor:pointer}
+#view-account .es-whatsnew-entry[hidden]{display:none!important}
+.es-whatsnew-count{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 4px;background:var(--rose);color:#fff;font-size:11px;border-radius:99px}
+.es-whatsnew-count[hidden]{display:none!important}
+.es-whatsnew-toast{position:fixed;z-index:93;right:24px;bottom:24px;width:min(390px,calc(100vw - 32px));padding:22px 24px;background:var(--paper);border:1px solid var(--line);box-shadow:0 14px 40px rgba(40,30,25,.14);color:var(--text)}
+.es-whatsnew-toast[hidden]{display:none!important}
+.es-whatsnew-toast-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
+.es-whatsnew-toast-head strong{font-size:15px;font-weight:500}
+.es-whatsnew-toast-close{border:0;background:transparent;color:var(--muted);font-size:23px;line-height:1;cursor:pointer;padding:4px}
+.es-whatsnew-toast p{margin:0 0 18px;color:var(--muted);font-size:13px;line-height:1.65}
+.es-whatsnew-open{border:1px solid var(--text);background:var(--text);color:#fff;padding:11px 18px;font-size:12px;cursor:pointer}
+.es-whatsnew-dialog{box-sizing:border-box;width:min(530px,calc(100vw - 30px));max-height:calc(100dvh - 30px);overflow:auto;padding:35px;background:var(--paper);border:1px solid var(--line);color:var(--text)}
+.es-whatsnew-dialog::backdrop{background:rgba(36,33,31,.32)}
+.es-whatsnew-dialog-top{display:flex;align-items:start;justify-content:space-between;gap:14px}
+.es-whatsnew-dialog h3{margin:0 0 22px;font-size:29px;line-height:1.18;font-weight:400;letter-spacing:-.035em}
+.es-whatsnew-dialog p{font-size:14px;line-height:1.75;color:var(--muted)}
+.es-whatsnew-dialog .es-whatsnew-kicker{font-size:11px;color:var(--rose);letter-spacing:.12em;text-transform:uppercase;margin:0 0 15px}
+.es-whatsnew-dialog .es-whatsnew-important{color:var(--text)}
+.es-whatsnew-dialog .es-whatsnew-date{font-size:12px;margin-top:20px}
+.es-whatsnew-dialog .es-whatsnew-done{margin-top:18px;padding:13px 24px;border:1px solid var(--text);background:var(--text);color:#fff;font-size:13px;cursor:pointer}
+.es-whatsnew-toast button:focus-visible,.es-whatsnew-dialog button:focus-visible,#es-whatsnew-entry:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+@media(max-width:600px){.es-whatsnew-toast{right:12px;bottom:12px;width:calc(100vw - 24px);padding:20px}.es-whatsnew-dialog{padding:25px 22px}}
 </style>
 </head>
 <body>
@@ -1909,6 +1933,7 @@
             <div class="eyebrow">Личный кабинет</div>
             <h2><span id="account-section-title">Сверка для</span><br><span id="account-name">клиента</span></h2>
             <div class="hello" id="account-note">Загружаем персональную сверку…</div>
+            <button type="button" class="es-whatsnew-entry" id="es-whatsnew-entry" aria-haspopup="dialog" aria-controls="es-whatsnew-dialog" hidden><span aria-hidden="true">♧</span> Новости <span class="es-whatsnew-count" id="es-whatsnew-count" hidden>1</span></button>
           </div>
           <div class="balance"><span>К оплате</span><strong id="balance-total">0 ₽</strong></div>
         </div>
@@ -5997,5 +6022,74 @@ for(const name of ['current','old'])document.getElementById('xlsx-drop-'+name).a
   <div class="es-mark-popover-head"><strong>Моя отметка</strong><button type="button" popovertarget="es-mark-explanation" popovertargetaction="hide" aria-label="Закрыть подсказку">×</button></div>
   <p>«Моя отметка» — только для вас: отмечайте фактически полученные вещи. Галочка не меняет учёт EUROPA SALE. Если указан номер посылки, по учёту администратора вещь считается полученной независимо от вашей отметки.</p>
 </div>
+
+<div id="es-whatsnew-toast" class="es-whatsnew-toast" role="status" aria-label="Непрочитанные новости сверки" hidden>
+  <div class="es-whatsnew-toast-head"><strong>Новые фишки в сверке <span aria-hidden="true">· 1</span></strong><button type="button" class="es-whatsnew-toast-close" id="es-whatsnew-toast-close" aria-label="Закрыть уведомление">×</button></div>
+  <p>У вас есть одно непрочитанное обновление. Нажмите «Новости», чтобы посмотреть, что нового реализовано для сверки.</p>
+  <button type="button" class="es-whatsnew-open" id="es-whatsnew-open">Новости →</button>
+</div>
+<dialog id="es-whatsnew-dialog" class="es-whatsnew-dialog" aria-labelledby="es-whatsnew-title">
+  <div class="es-whatsnew-dialog-top"><p class="es-whatsnew-kicker">EUROPA SALE · Моя сверка</p><button type="button" class="es-whatsnew-toast-close" id="es-whatsnew-dialog-close" aria-label="Закрыть">×</button></div>
+  <h3 id="es-whatsnew-title">Новые возможности сверки</h3>
+  <p class="es-whatsnew-important"><strong>Теперь вы можете отмечать полученные вещи.</strong></p>
+  <p>В сверке появилась «Моя отметка» — личная галочка напротив товара. Для удобства доступны фильтры «Все / Не отмечено / Отмечено».</p>
+  <p>Галочка предназначена только для вас и не меняет учёт EUROPA SALE. Если указан номер посылки, по учёту администратора вещь считается полученной независимо от вашей отметки.</p>
+  <p class="es-whatsnew-date">28 ноября 2026</p>
+  <button type="button" class="es-whatsnew-done" id="es-whatsnew-done">Понятно</button>
+</dialog>
+<script id="es-whatsnew-interactions">
+(()=>{
+  const NEWS_ID='personal-marks-2026-11-28';
+  const entry=document.getElementById('es-whatsnew-entry');
+  const count=document.getElementById('es-whatsnew-count');
+  const toast=document.getElementById('es-whatsnew-toast');
+  const dialog=document.getElementById('es-whatsnew-dialog');
+  const account=document.getElementById('view-account');
+  if(!entry||!toast||!dialog||!account)return;
+  let displayedFor='';
+  const userId=()=>{
+    try{return typeof currentSession!=='undefined' && currentSession?.user?.id && (typeof isAdminSession==='undefined'||!isAdminSession) ? currentSession.user.id : null;}
+    catch(_){return null;}
+  };
+  const key=id=>'es:news:read:v1:'+id+':'+NEWS_ID;
+  const read=id=>{try{return localStorage.getItem(key(id))==='1';}catch(_){return false;}};
+  const refresh=()=>{
+    const id=userId();
+    const active=account.classList.contains('active')&&!!id;
+    entry.hidden=!active;
+    if(!active){toast.hidden=true;return;}
+    const unread=!read(id);
+    count.hidden=!unread;
+    if(unread&&displayedFor!==id){
+      displayedFor=id;
+      // The message is shown once per page session. Dismissing it does not mark it read.
+      toast.hidden=false;
+    }
+    if(!unread)toast.hidden=true;
+  };
+  const openNews=()=>{
+    const id=userId();if(!id)return;
+    try{localStorage.setItem(key(id),'1');}catch(_){}
+    toast.hidden=true;count.hidden=true;
+    if(!dialog.open){if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');}
+  };
+  const closeNews=()=>{if(typeof dialog.close==='function'&&dialog.open)dialog.close();else dialog.removeAttribute('open');};
+  entry.addEventListener('click',openNews);
+  document.getElementById('es-whatsnew-open').addEventListener('click',openNews);
+  document.getElementById('es-whatsnew-toast-close').addEventListener('click',()=>{toast.hidden=true;});
+  document.getElementById('es-whatsnew-dialog-close').addEventListener('click',closeNews);
+  document.getElementById('es-whatsnew-done').addEventListener('click',closeNews);
+  dialog.addEventListener('click',event=>{if(event.target===dialog)closeNews();});
+  new MutationObserver(refresh).observe(account,{attributes:true,attributeFilter:['class']});
+  window.addEventListener('hashchange',()=>queueMicrotask(refresh));
+  window.addEventListener('es:navigate',()=>queueMicrotask(refresh));
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
+  if(typeof supabaseClient!=='undefined')supabaseClient.auth.onAuthStateChange((_event,session)=>{
+    if(!session?.user?.id){displayedFor='';toast.hidden=true;entry.hidden=true;closeNews();}
+    queueMicrotask(refresh);
+  });
+  refresh();
+})();
+</script>
 </body>
 </html>
