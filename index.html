@@ -138,6 +138,28 @@ html,body,body.account-mode,#view-account.active{background:var(--bg)!important}
 #view-account .balance #my-payment-history,
 #view-account .balance #my-payment-history .payment-history-item{overflow-wrap:break-word;word-break:normal;}
 #view-account .balance #my-payment-history details{margin-top:8px;}
+
+/* EUROPA SALE / compact client payment history / desktop + mobile */
+#view-account .balance #my-payment-message{width:100%!important;max-width:100%!important;box-sizing:border-box!important;margin:9px 0 0!important;padding:9px 11px!important;font-size:12px!important;line-height:1.45!important;overflow-wrap:break-word!important}
+#view-account .balance .es-payment-details{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:10px 0 0!important;padding:0!important;box-sizing:border-box!important;border-top:1px solid var(--line-soft)}
+#view-account .balance .es-payment-details[hidden]{display:none!important}
+#view-account .balance .es-payment-details>summary{display:list-item!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;margin:0!important;padding:11px 1px!important;font-size:13px!important;font-weight:400!important;line-height:1.35!important;white-space:normal!important;color:var(--muted)!important;cursor:pointer}
+#view-account .balance #my-payment-history{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
+#view-account .balance .payment-history-item.es-payment-history-row{display:block!important;margin:0!important;padding:12px 0!important;border-top:1px solid var(--line-soft)!important;min-width:0!important;max-width:100%!important;background:transparent!important;font-size:13px!important;line-height:1.45!important;color:var(--text)!important}
+#view-account .balance .es-payment-history-main{display:flex!important;align-items:baseline!important;justify-content:space-between!important;gap:8px!important;min-width:0!important;max-width:100%!important;flex-wrap:wrap!important}
+#view-account .balance .es-payment-history-date{font:inherit!important;font-size:12px!important;line-height:1.4!important;color:var(--muted)!important;white-space:nowrap!important}
+#view-account .balance .es-payment-history-amount{display:inline!important;font-family:inherit!important;font-size:15px!important;font-weight:600!important;line-height:1.4!important;letter-spacing:0!important;white-space:nowrap!important;color:var(--text)!important;margin:0!important;max-width:100%!important}
+#view-account .balance .es-payment-history-status{margin:4px 0 0!important;font-size:12px!important;line-height:1.4!important;color:var(--muted)!important}
+#view-account .balance .es-payment-history-review{margin:6px 0 0!important;font-size:12px!important;line-height:1.45!important;color:var(--text)!important;overflow-wrap:break-word!important}
+#view-account .balance .es-payment-history-footnote{margin:10px 0 0!important;padding-top:10px!important;border-top:1px solid var(--line-soft)!important;font-size:11px!important;line-height:1.5!important;color:var(--muted)!important}
+@media(max-width:540px){
+ #view-account .balance .es-payment-details>summary{font-size:12px!important}
+ #view-account .balance .payment-history-item.es-payment-history-row{padding:10px 0!important}
+ #view-account .balance .es-payment-history-amount{font-size:14px!important}
+ #view-account .balance .es-payment-history-date,#view-account .balance .es-payment-history-status{font-size:11px!important}
+}
+
+#view-account .balance .es-payment-details>summary #es-payment-history-count{display:inline!important;width:auto!important;margin:0!important;padding:0!important;font-size:inherit!important;line-height:inherit!important;color:inherit!important;white-space:nowrap!important}
 </style>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="referrer" content="no-referrer" />
@@ -2570,9 +2592,10 @@ html,body,body.account-mode,#view-account.active{background-color:#F8F3F1!import
           <div class="balance"><span>К оплате</span><strong id="balance-total">0 ₽</strong>
           <section id="client-payment-tools" class="client-payment-tools es-balance-payment" aria-label="Оплата и сообщения">
             <div class="messenger-actions"><button type="button" class="btn rose" id="payment-open">Сообщить об оплате →</button><button type="button" class="btn soft" id="payment-status-refresh">Обновить статус оплаты</button></div>
-            <details class="es-payment-details" id="es-payment-details"><summary>История оплат</summary>
-              <p class="admin-message" id="my-payment-message" role="status"></p>
+            <p class="admin-message" id="my-payment-message" role="status" aria-live="polite"></p>
+            <details class="es-payment-details" id="es-payment-details"><summary>История оплат <span id="es-payment-history-count"></span></summary>
               <div id="my-payment-history"></div>
+              <p class="es-payment-history-footnote" id="es-payment-history-note" hidden>Баланс сверки обновляется после учёта платежа в исходном файле.</p>
             </details>
           </section>
           </div>
@@ -3752,7 +3775,14 @@ async function loadMyPaymentReports(){
  try{const data=await paymentApi('client_status');if(generation!==paymentStatusGeneration||token!==currentSession?.access_token||isAdminSession)return;
  myPaymentReports=data.reports||[];const pending=myPaymentReports.find(r=>r.status==='pending');document.getElementById('payment-open').disabled=Boolean(pending);
  setAdminMessage('my-payment-message',pending?`Вы сообщили об оплате ${formatRub(pending.amount)} ₽. Ожидает проверки администратором.`:'');
- document.getElementById('my-payment-history').innerHTML=myPaymentReports.length?`<details><summary>Мои сообщения об оплате · ${myPaymentReports.length}</summary>${myPaymentReports.map(r=>`<article class="payment-history-item"><strong>${formatRub(r.amount)} ₽ · ${escapeHtml(formatDate(r.paid_date))}</strong><p>${escapeHtml(paymentLabels[r.status]||r.status)}</p>${r.review_note?`<p>${escapeHtml(r.review_note)}</p>`:''}<small>Баланс сверки обновляется после учёта платежа в исходном файле.</small></article>`).join('')}</details>`:'';
+ const history=document.getElementById('my-payment-history');
+ const count=document.getElementById('es-payment-history-count');
+ const note=document.getElementById('es-payment-history-note');
+ const disclosure=document.getElementById('es-payment-details');
+ count.textContent=myPaymentReports.length?`· ${myPaymentReports.length}`:'';
+ disclosure.hidden=!myPaymentReports.length;
+ note.hidden=!myPaymentReports.length;
+ history.innerHTML=myPaymentReports.map(r=>`<article class="payment-history-item es-payment-history-row"><div class="es-payment-history-main"><time class="es-payment-history-date">${escapeHtml(formatDate(r.paid_date))}</time><strong class="es-payment-history-amount">${formatRub(r.amount)} ₽</strong></div><p class="es-payment-history-status">${escapeHtml(paymentLabels[r.status]||r.status)}</p>${r.review_note?`<p class="es-payment-history-review">${escapeHtml(r.review_note)}</p>`:''}</article>`).join('');
  }catch(error){if(generation===paymentStatusGeneration)setAdminMessage('my-payment-message','Не удалось проверить сообщения об оплате. '+error.message,'error');}
 }
 function paymentFormBusy(busy){paymentBusy=busy;for(const id of ['payment-submit','payment-amount','payment-date','payment-comment'])document.getElementById(id).disabled=busy;document.getElementById('payment-submit').textContent=busy?'Отправляем…':'Я оплатил(а) — сообщить';}
