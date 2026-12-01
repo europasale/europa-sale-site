@@ -160,6 +160,24 @@ html,body,body.account-mode,#view-account.active{background:var(--bg)!important}
 }
 
 #view-account .balance .es-payment-details>summary #es-payment-history-count{display:inline!important;width:auto!important;margin:0!important;padding:0!important;font-size:inherit!important;line-height:inherit!important;color:inherit!important;white-space:nowrap!important}
+
+/* EDITORIAL: per-publication layout, two options, square and full-width stripe. */
+.es-editorial-grid>.es-editorial-layout-wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);gap:clamp(20px,3vw,46px);align-items:start;min-width:0;padding:0 0 24px;border-bottom:1px solid var(--line)}
+.es-editorial-layout-wide>.es-editorial-picture{aspect-ratio:16/10;min-height:0;width:100%;overflow:hidden}
+.es-editorial-layout-wide>.es-editorial-card-content{min-width:0;padding:4px 0}
+.es-editorial-layout-wide .es-editorial-meta{margin-top:0}
+.es-editorial-layout-wide h3{font-size:clamp(22px,2.4vw,36px);line-height:1.25}
+.es-editorial-layout-wide .es-editorial-summary{font-size:15px;max-width:680px}
+.es-editorial-layout-wide .es-editorial-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}
+#es-ed-preview.es-editorial-grid>.es-editorial-layout-wide{grid-column:1/-1}
+.es-layout-help{margin:-3px 0 14px!important}
+@media(max-width:760px){
+ .es-editorial-grid>.es-editorial-layout-wide{grid-template-columns:minmax(0,1fr);gap:15px;padding-bottom:22px}
+ .es-editorial-layout-wide>.es-editorial-picture{aspect-ratio:16/10}
+ .es-editorial-layout-wide h3{font-size:23px}
+ .es-editorial-layout-wide>.es-editorial-card-content{padding:0}
+ .es-editorial-layout-wide .es-editorial-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 </style>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="referrer" content="no-referrer" />
@@ -2961,6 +2979,8 @@ html,body,body.account-mode,#view-account.active{background-color:#F8F3F1!import
             <fieldset id="es-ed-post-fields">
               <div class="es-ed-form-grid">
                 <div class="field"><label for="es-ed-kind">Вид публикации</label><select id="es-ed-kind"><option value="product">Вещь в фокусе</option><option value="look">Готовый образ / капсула</option><option value="sale">Распродажа</option></select></div>
+                <div class="field"><label for="es-ed-layout">Формат размещения</label><select id="es-ed-layout"><option value="square">Три карточки в ряд</option><option value="wide">Горизонтальная полоса</option></select></div>
+                <p class="es-ed-hint es-ed-wide es-layout-help">Формат применяется к этой публикации: карточки идут по три в ряд, а горизонтальная полоса занимает всю ширину раздела. На телефоне оба формата адаптируются под экран.</p>
                 <div class="field"><label for="es-ed-order">Порядок показа</label><input id="es-ed-order" type="number" min="0" max="10000" step="1" value="100" required></div>
                 <div class="field es-ed-wide"><label for="es-ed-post-title">Заголовок карточки *</label><input id="es-ed-post-title" maxlength="140" required></div>
                 <div class="field"><label for="es-ed-brand">Бренд или магазин</label><input id="es-ed-brand" maxlength="100"></div>
@@ -6416,6 +6436,15 @@ supabaseClient.auth.onAuthStateChange((event, session)=>{
   const defaults={enabled:true,eyebrow:'EDITORIAL',title:'Нашли в Европе.',accent:'Выбрали для вас.',description:'Вещи, подборки и распродажи, на которые стоит обратить внимание.',footnote:'Наличие и стоимость подтверждаем перед выкупом.'};
   const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const paragraphs=value=>String(value||'').split(/\n\s*\n/).filter(Boolean).map(p=>'<p>'+esc(p)+'</p>').join('');
+  // Layout metadata is stored in the existing body field: no database/API changes.
+  // Older published posts have no marker and remain in the three-column layout.
+  const WIDE_MARKER='[ES_EDITORIAL_LAYOUT_WIDE_V1]';
+  const getLayout=post=>String(post?.body||'').startsWith(WIDE_MARKER)?'wide':'square';
+  const getBody=post=>{
+    const body=String(post?.body||'');
+    return body.startsWith(WIDE_MARKER)?body.slice(WIDE_MARKER.length).replace(/^\r?\n/,''):body;
+  };
+  const encodeBody=(body,layout)=>layout==='wide'?WIDE_MARKER+'\n'+body:body;
   const state={owner:'',generation:0,busy:false,loading:false,loaded:false,settings:null,settingsDirty:false,posts:[],offset:0,more:false,edit:null,photos:[],uploads:new Set(),dirty:false};
   let publicPosts=[],publicSettings={...defaults},publicOffset=0,publicMore=false,publicPending=false,publicRevision=0,publicLoaded=false;
   function currentAdmin(){
@@ -6453,6 +6482,7 @@ supabaseClient.auth.onAuthStateChange((event, session)=>{
   function cardHtml(post,preview=false){
     const photos=(post.photos||[]).map(p=>({...p,url:safePhoto(p.url)}));
     const cover=photos[0];
+    const layout=getLayout(post);
     const meta=[names[post.kind]||names.product,post.brand,post.country].filter(Boolean).join(' · ');
     const price=post.price_eur!==null&&post.price_eur!==''&&post.price_eur!==undefined&&Number.isFinite(Number(post.price_eur))
       ?'<p class="es-editorial-price">'+esc(new Intl.NumberFormat('ru-RU',{style:'currency',currency:'EUR',maximumFractionDigits:2}).format(Number(post.price_eur)))+'<small>Цена магазина · комиссия и доставка отдельно</small></p>':'';
@@ -6462,12 +6492,12 @@ supabaseClient.auth.onAuthStateChange((event, session)=>{
       ?'<button type="button" class="es-editorial-action" data-buyout-open data-buyout-url="'+esc(url)+'" data-buyout-comment="'+esc('EDITORIAL: '+post.title)+'" aria-controls="es-buyout-dialog" aria-haspopup="dialog">ЗАПРОСИТЬ ВЫКУП <span aria-hidden="true">→</span></button>'
       :'<a class="es-editorial-action" href="'+esc(question)+'" target="_blank" rel="noopener noreferrer">УТОЧНИТЬ ПОДРОБНОСТИ <span aria-hidden="true">→</span></a>';
     const shop=url&&!preview?'<a class="es-editorial-action" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">В МАГАЗИН <span aria-hidden="true">↗</span></a>':'';
-    return '<article class="es-editorial-card" data-editorial-card="'+esc(post.id||'preview')+'">'+
+    return '<article class="es-editorial-card es-editorial-layout-'+layout+'" data-editorial-card="'+esc(post.id||'preview')+'">'+
       (cover?.url?'<div class="es-editorial-picture"><img src="'+esc(cover.url)+'" alt="'+esc(cover.alt||post.title)+'" loading="lazy" decoding="async">'+(post.badge?'<span class="es-editorial-badge">'+esc(post.badge)+'</span>':'')+'</div>':'')+
-      '<p class="es-editorial-meta">'+esc(meta)+'</p><h3>'+esc(post.title||'Заголовок карточки')+'</h3>'+
+      '<div class="es-editorial-card-content"><p class="es-editorial-meta">'+esc(meta)+'</p><h3>'+esc(post.title||'Заголовок карточки')+'</h3>'+
       (post.summary?'<p class="es-editorial-summary">'+esc(post.summary)+'</p>':'')+price+
-      '<details class="es-editorial-details"><summary>ПОДРОБНЕЕ</summary><div class="es-editorial-body">'+paragraphs(post.body)+
-      (photos.length>1?'<div class="es-editorial-gallery">'+photos.slice(1).filter(p=>p.url).map(p=>'<img src="'+esc(p.url)+'" alt="'+esc(p.alt||post.title)+'" loading="lazy" decoding="async">').join('')+'</div>':'')+shop+'</div></details>'+action+'</article>';
+      '<details class="es-editorial-details"><summary>ПОДРОБНЕЕ</summary><div class="es-editorial-body">'+paragraphs(getBody(post))+
+      (photos.length>1?'<div class="es-editorial-gallery">'+photos.slice(1).filter(p=>p.url).map(p=>'<img src="'+esc(p.url)+'" alt="'+esc(p.alt||post.title)+'" loading="lazy" decoding="async">').join('')+'</div>':'')+shop+'</div></details>'+action+'</div></article>';
   }
   function renderPublic(){
     const enabled=publicSettings.enabled!==false;
@@ -6519,7 +6549,7 @@ supabaseClient.auth.onAuthStateChange((event, session)=>{
     $('es-ed-list').innerHTML=state.posts.length?state.posts.map(p=>{
       const url=safePhoto(p.photos?.[0]?.url);
       return '<article class="es-ed-row">'+(url?'<img src="'+esc(url)+'" alt="'+esc(p.title)+'" loading="lazy">':'<div class="es-ed-thumb-empty" aria-label="Пока без фото"></div>')+
-        '<div><h4>'+esc(p.title)+'</h4><p>'+esc([p.published?'Опубликовано':'Черновик',names[p.kind],p.brand,'Порядок: '+p.sort_order].filter(Boolean).join(' · '))+'</p></div><div class="es-ed-row-actions">'+
+        '<div><h4>'+esc(p.title)+'</h4><p>'+esc([p.published?'Опубликовано':'Черновик',names[p.kind],p.brand,'Формат: '+(getLayout(p)==='wide'?'Горизонтальная полоса':'Три карточки'),'Порядок: '+p.sort_order].filter(Boolean).join(' · '))+'</p></div><div class="es-ed-row-actions">'+
         '<button type="button" data-ed-edit="'+esc(p.id)+'">Редактировать</button><button type="button" data-ed-delete="'+esc(p.id)+'">Удалить</button></div></article>';
     }).join(''):'<p class="es-ed-hint">Карточек пока нет. Добавьте первую публикацию.</p>';
     $('es-ed-admin-more').hidden=!state.more;
@@ -6560,13 +6590,13 @@ supabaseClient.auth.onAuthStateChange((event, session)=>{
     state.photos=post?(post.photos||[]).map(p=>({...p})):[];state.uploads.clear();state.dirty=false;
     const form=$('es-ed-post-form');form.reset();
     $('es-ed-editor-title').textContent=post?'Редактировать карточку':'Новая карточка';
-    const values={kind:post?.kind||'product',order:post?.sort_order??100,'post-title':post?.title||'',brand:post?.brand||'',country:post?.country||'',summary:post?.summary||'',body:post?.body||'',badge:post?.badge||'',price:post?.price_eur??'',url:post?.source_url||''};
+    const values={kind:post?.kind||'product',layout:getLayout(post),order:post?.sort_order??100,'post-title':post?.title||'',brand:post?.brand||'',country:post?.country||'',summary:post?.summary||'',body:getBody(post),badge:post?.badge||'',price:post?.price_eur??'',url:post?.source_url||''};
     for(const [key,value]of Object.entries(values))$('es-ed-'+key).value=value;
     $('es-ed-published').checked=post?.published===true;
     renderPhotos();$('es-ed-preview').hidden=true;form.hidden=false;form.scrollIntoView({behavior:'smooth',block:'start'});$('es-ed-post-title').focus({preventScroll:true});
   }
   function collectPost(){
-    return {id:state.edit.id,kind:$('es-ed-kind').value,title:$('es-ed-post-title').value.trim(),brand:$('es-ed-brand').value.trim(),country:$('es-ed-country').value.trim(),summary:$('es-ed-summary').value.trim(),body:$('es-ed-body').value.trim(),badge:$('es-ed-badge').value.trim(),price_eur:$('es-ed-price').value.trim().replace(',','.')||null,source_url:$('es-ed-url').value.trim(),published:$('es-ed-published').checked,sort_order:Number($('es-ed-order').value),photos:state.photos.map(p=>({path:p.path,alt:p.alt||'',url:p.url}))};
+    return {id:state.edit.id,kind:$('es-ed-kind').value,title:$('es-ed-post-title').value.trim(),brand:$('es-ed-brand').value.trim(),country:$('es-ed-country').value.trim(),summary:$('es-ed-summary').value.trim(),body:encodeBody($('es-ed-body').value.trim(),$('es-ed-layout').value),badge:$('es-ed-badge').value.trim(),price_eur:$('es-ed-price').value.trim().replace(',','.')||null,source_url:$('es-ed-url').value.trim(),published:$('es-ed-published').checked,sort_order:Number($('es-ed-order').value),photos:state.photos.map(p=>({path:p.path,alt:p.alt||'',url:p.url}))};
   }
   function renderPhotos(){
     $('es-ed-photo-list').innerHTML=state.photos.map((p,i)=>'<div class="es-ed-photo">'+
@@ -6617,6 +6647,7 @@ supabaseClient.auth.onAuthStateChange((event, session)=>{
   $('es-ed-post-form').addEventListener('submit',async event=>{
     event.preventDefault();if(state.busy||!state.edit||!currentAdmin())return;
     const post=collectPost();
+    if(post.body.length>20000){message('Текст слишком длинный для сохранения. Немного сократите подробное описание.',true);return;}
     if(post.published&&!post.photos.length){message('Для публикации загрузите хотя бы одно фото.',true);return;}
     const run=state.generation;setBusy(true);message('Сохраняем карточку…');
     try{
