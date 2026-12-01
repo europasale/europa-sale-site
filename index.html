@@ -1653,25 +1653,25 @@ body,body.account-mode,#view-account.active{background:var(--bg)!important}
  #account-reconciliation-panel.es-received-mode .es-marks-tools{display:block!important}
 }
 
-/* EUROPA SALE - approved screenshot palette, 2026-12-01.
-   Colors sampled from the reference: background #F7F5F0,
-   header #F9F3F1, muted burgundy #925B68. Visual-only overrides. */
+/* EUROPA SALE - restored original brand palette, 2026-12-01.
+   Approved colors #B34858 / #9F394A / #F8F3F1.
+   Presentation overrides only: no payment, account, admin or navigation logic changed. */
 :root{
- --bg:#F7F5F0;--paper:#FFFAF8;--paper-2:#F4EEEB;
- --text:#302B29;--muted:#77706B;--muted-2:#9D948F;
- --line:#DED5CB;--line-soft:#EBE3DC;
- --rose:#925B68;--rose-dark:#814956;--black:#925B68;--green:#78605A;
- --es-secondary:#F3EDE9;--es-secondary-border:#DFD1CC;
+ --bg:#F8F3F1;--paper:#FFF9F7;--paper-2:#F4ECEB;
+ --text:#2C2523;--muted:#7A6F6D;--muted-2:#A39392;
+ --line:#DDD0D2;--line-soft:#EEE4E5;
+ --rose:#B34858;--rose-dark:#9F394A;--black:#B34858;--green:#76514e;
+ --es-secondary:#F7F0EE;--es-secondary-border:#DDD0D2;
 }
-html,body,body.account-mode,#view-account.active{background:#F7F5F0!important}
-.topbar,.es-tabbed-header{background:rgba(249,243,241,.97)!important;border-bottom-color:var(--line)!important}
+html,body,body.account-mode,#view-account.active{background:var(--bg)!important}
+.topbar,.es-tabbed-header{background:rgba(248,243,241,.97)!important;border-bottom-color:var(--line)!important}
 #view-home .es-home-title em,#view-home .es-editorial-heading h2 em,
 #view-home .es-section-heading h2 em,#view-home .es-section-heading h3 em,
-#view-home .home-section h2 em{color:var(--rose)!important}
-.brand-sale,.es-home-shortcuts .es-shortcut-title>span::after{color:var(--rose)!important}
-#view-account .balance{background:rgba(255,250,248,.58)!important;border-color:var(--line)!important}
+#view-home .home-section h2 em,.brand-sale,
+.es-home-shortcuts .es-shortcut-title>span::after{color:var(--rose)!important}
+#view-account .balance{background:rgba(255,249,247,.7)!important;border-color:var(--line)!important}
 #view-account .balance strong,#view-account .es-product-total{color:var(--rose)!important}
-/* Strong color is reserved for primary calls to action and selected controls. */
+/* Firm brand color only on the main CTA and currently selected controls. */
 .btn.dark,.btn.rose,.nav .primary,.es-header-cabinet,
 #view-home .es-home-actions .btn.dark,#view-account #payment-open,
 .es-calc-submit,.es-buyout-submit,.es-whatsnew-open,.es-whatsnew-done,
@@ -1684,7 +1684,7 @@ html,body,body.account-mode,#view-account.active{background:#F7F5F0!important}
 #view-account #payment-open:hover,.es-calc-submit:hover,.es-buyout-submit:hover{
  background:var(--rose-dark)!important;border-color:var(--rose-dark)!important;
 }
-/* Secondary controls: light rose-beige rather than cold grey. */
+/* Secondary controls stay softly beige to avoid too much red. */
 .btn.soft,#view-home .es-home-actions .btn.soft,
 #view-account .reconciliation-tab:not(.active),
 #view-account .es-marks-filter button:not(.active),
@@ -1697,21 +1697,21 @@ html,body,body.account-mode,#view-account.active{background:#F7F5F0!important}
 #view-home .es-home-actions .btn.soft{color:var(--rose)!important}
 #view-account .es-account-sections button.active{border-bottom-color:var(--rose)!important;color:var(--rose)!important}
 #view-account .reconciliation-tab:not(.active):hover,
-#view-account .es-marks-filter button:not(.active):hover{background:#EDE2DE!important}
-#view-account .es-tg-compact-wrap #account-tg-block{background:#F3EBE7!important;border-color:var(--line)!important}
+#view-account .es-marks-filter button:not(.active):hover{background:#F1E5E2!important}
+#view-account .es-tg-compact-wrap #account-tg-block{background:#F4ECEB!important;border-color:var(--line)!important}
 #view-account .es-tg-compact-wrap h3{color:var(--rose)!important}
-/* Notices and financial status panels never use green/blue blocks. */
+/* Statuses remain neutral instead of green/blue. */
 .admin-message.info,.login-message.info,#view-account .es-balance-payment .admin-message.info,
 #view-account .client-payment-tools .admin-message.info{
- background:#F3ECE7!important;color:#684E51!important;border-left-color:var(--rose)!important;
+ background:#F6EFED!important;color:#684E51!important;border-left-color:var(--rose)!important;
 }
-.admin-message.error,.login-message.error{background:#F8ECEA!important;color:#814956!important;border-left-color:var(--rose)!important}
+.admin-message.error,.login-message.error{background:#F8ECEA!important;color:#9F394A!important;border-left-color:var(--rose)!important}
 .status-pill.registered,.messenger-status.connected,.es-payment-status.confirmed{
- color:var(--rose)!important;background:#F5EDEA!important;border-color:#E4D6D1!important;
+ color:var(--rose)!important;background:#F6EFED!important;border-color:#E4D6D1!important;
 }
-#view-account tbody td.total{background:#F6EEEA!important;color:var(--rose)!important}
-#view-account .card-item.es-compact-product{background:rgba(255,250,248,.84)!important;border-color:var(--line)!important}
-#view-account .es-product-thumb.mobile-thumb{background:#F2EDE8!important;color:var(--rose)!important}
+#view-account tbody td.total{background:#F4ECEB!important;color:var(--rose)!important}
+#view-account .card-item.es-compact-product{background:rgba(255,249,247,.9)!important;border-color:var(--line)!important}
+#view-account .es-product-thumb.mobile-thumb{background:#F4ECEB!important;color:var(--rose)!important}
 #view-account .es-purchases-heading{border-color:var(--line)!important}
 #view-account .es-whatsnew-count,.es-whatsnew-count{background:var(--rose)!important}
 #view-account .mobile-pagination .mobile-page-btn.active,.mobile-page-btn.active{background:var(--rose)!important;border-color:var(--rose)!important;color:#fff!important}
