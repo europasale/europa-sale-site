@@ -1328,6 +1328,185 @@
 .es-whatsnew-dialog .es-whatsnew-done{margin-top:18px;padding:13px 24px;border:1px solid var(--text);background:var(--text);color:#fff;font-size:13px;cursor:pointer}
 .es-whatsnew-toast button:focus-visible,.es-whatsnew-dialog button:focus-visible,#es-whatsnew-entry:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
 @media(max-width:600px){.es-whatsnew-toast{right:12px;bottom:12px;width:calc(100vw - 24px);padding:20px}.es-whatsnew-dialog{padding:25px 22px}}
+
+/* EUROPA SALE · Compact client dashboard · 2026-11-28 */
+#view-account .account{padding-top:36px}
+#view-account .account-top{align-items:center;gap:26px;margin-bottom:22px}
+#view-account .account-top .eyebrow{font-size:11px;margin-bottom:12px}
+#view-account .account-top h2{font-size:clamp(36px,4vw,58px);line-height:1.05;margin:0 0 8px}
+#view-account .account-top .hello{font-size:13px}
+#view-account .balance{padding:18px 24px;min-width:245px}
+#view-account .balance strong{font-size:clamp(30px,3vw,42px)}
+#view-account .es-whatsnew-entry{margin-top:12px;padding:6px 0;font-size:12px}
+#view-account .es-account-sections{margin:0 0 19px;gap:25px}
+#view-account .es-account-sections button{font-size:14px;padding:11px 0}
+#view-account .es-account-service-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:14px;align-items:start;margin-bottom:22px}
+#view-account .es-account-service-grid > [hidden]{display:none!important}
+#view-account .es-service-panel{margin:0;min-width:0;border:1px solid var(--line);background:rgba(255,255,255,.32);padding:17px 20px}
+#view-account .es-service-header{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:13px}
+#view-account .es-service-header h3{font-size:16px;line-height:1.35;letter-spacing:-.01em;font-weight:500;margin:0}
+#view-account .es-service-kicker{font-size:10px;color:var(--muted);letter-spacing:.08em;text-align:right}
+#view-account .client-payment-tools .messenger-actions{display:flex;gap:8px;flex-wrap:wrap;margin:0}
+#view-account .client-payment-tools .messenger-actions .btn{min-height:38px;width:auto;padding:9px 13px;font-size:12px;font-weight:500}
+#view-account .client-payment-tools .messenger-actions #payment-status-refresh{background:transparent;color:var(--muted)}
+#view-account .client-payment-tools .admin-message{font-size:12px;line-height:1.5;margin:12px 0 0;padding:9px 12px}
+#view-account .client-payment-tools .admin-message:not(.show){display:none}
+#view-account #my-payment-history details{border-top:1px solid var(--line-soft);margin-top:11px;padding-top:8px}
+#view-account #my-payment-history summary{padding:7px 0;font-size:12px;cursor:pointer}
+#view-account .es-account-tg{display:block}
+#view-account .es-account-tg-status{margin:0 0 14px;font-size:12px;line-height:1.5;color:var(--muted)}
+#view-account .es-account-tg-actions{display:flex;justify-content:flex-start;align-items:center;gap:9px 16px;max-width:none;flex-wrap:wrap}
+#view-account .es-account-tg-actions .btn{min-height:36px;width:auto;padding:8px 12px;font-size:12px}
+#view-account .es-account-tg-settings{width:auto;margin-left:auto;text-align:right;font-size:12px}
+#view-account .es-account-tg .es-account-tg-message{margin:10px 0 0;font-size:12px}
+#view-account .reconciliation-tabs{margin-top:0;margin-bottom:15px}
+#view-account .reconciliation-tab{min-height:39px;padding:0 13px;font-size:12px}
+@media(max-width:1000px){
+  #view-account .es-account-service-grid{grid-template-columns:minmax(0,1fr)}
+  #view-account .es-service-kicker{display:none}
+}
+@media(max-width:860px){
+  #view-account .account{padding-top:20px}
+  #view-account .account-top{margin-bottom:18px}
+  #view-account .account-top h2{font-size:clamp(30px,6.5vw,46px)}
+  #view-account .balance{padding:15px 17px;min-width:0}
+  #view-account .balance strong{font-size:clamp(24px,5.5vw,36px)}
+  #view-account .es-account-sections{gap:18px;margin-bottom:14px}
+  #view-account .es-account-service-grid{gap:10px;margin-bottom:18px}
+  #view-account .es-service-panel{padding:15px 16px}
+  #view-account .client-payment-tools .messenger-actions .btn{width:auto;min-height:40px}
+  #view-account .es-account-tg-actions .btn{width:auto}
+}
+@media(max-width:520px){
+  #view-account .es-service-header h3{font-size:15px}
+  #view-account .client-payment-tools .messenger-actions{display:grid;grid-template-columns:1fr 1fr}
+  #view-account .client-payment-tools .messenger-actions .btn{width:100%;white-space:normal;font-size:11px;padding:8px;min-height:43px}
+  #view-account .es-account-tg-settings{margin-left:0}
+}
+
+/* EUROPA SALE unified editorial system: desktop + mobile / 2026-12-01 */
+:root{--bg:#faf6f3;--paper:#fffaf7;--paper-2:#f6eeea;--text:#2c2523;--muted:#796b67;--muted-2:#a39590;--line:#dfd0cb;--line-soft:#eee3de;--rose:#963e55;--rose-dark:#803249;--black:#963e55;--green:#76514e;--shadow:0 12px 35px rgba(89,56,52,.055)}
+body,body.account-mode,#view-account.active{background:var(--bg)}
+.btn.dark,.btn.rose,.nav .primary,.es-header-cabinet,.es-calc-submit,.es-buyout-submit,.es-whatsnew-open,.es-whatsnew-done,
+.admin-tab.active,.reconciliation-tab.active,.es-parcel-statuses button.active,.es-import-switch button.active,.es-payment-status.confirmed,
+.es-marks-filter button.active,.es-payment-batch .btn.dark{background:var(--rose)!important;border-color:var(--rose)!important;color:#fff!important}
+.btn.dark:hover,.btn.rose:hover,.nav .primary:hover,.es-header-cabinet:hover,.es-calc-submit:hover,.es-buyout-submit:hover{background:var(--rose-dark)!important;border-color:var(--rose-dark)!important}
+.btn.soft,.es-parcel-statuses button,.reconciliation-tab,.es-marks-filter button,.es-import-switch button{background:#f8f0ec;border-color:var(--line);color:var(--text)}
+.admin-message.info,.login-message.info{background:#f7ede8!important;color:#684747!important;border-left-color:var(--rose)!important}
+.admin-message.error,.login-message.error{background:#f8e9e9!important;color:#813c4c!important;border-left-color:var(--rose)!important}
+.status-pill.registered,.messenger-status.connected,.es-payment-status.confirmed{color:var(--rose)!important;background:#f8eeeb!important}
+.mobile-page-btn.active{background:var(--rose);border-color:var(--rose)}
+#view-account .account{padding-top:30px}
+#view-account .account-top{align-items:start;gap:22px;margin-bottom:16px;grid-template-columns:minmax(0,1fr) minmax(240px,310px)}
+#view-account .account-top h2{font-size:clamp(34px,3.8vw,52px);font-weight:400;margin:0 0 5px}
+#view-account .es-account-nick{font-size:15px;color:var(--muted);margin:0 0 10px}
+#view-account .es-account-subnote{display:none!important}
+#view-account .balance{min-width:0;width:100%;padding:18px 20px;max-width:none;border:1px solid var(--line);background:rgba(255,255,255,.35)}
+#view-account .balance strong{color:var(--rose);font-size:clamp(32px,3vw,44px);margin-bottom:13px}
+#view-account .es-balance-payment{margin:0;border:0;padding:0;background:transparent}
+#view-account .es-balance-payment .messenger-actions{display:block;margin:0}
+#view-account #payment-open{display:flex;width:100%;min-height:44px;font-size:12px;padding:10px 12px;white-space:normal}
+#view-account #payment-status-refresh{display:none}
+#view-account .es-balance-payment .admin-message{margin:9px 0 0;padding:8px 10px;font-size:11px;line-height:1.45;border-left:2px solid var(--rose)}
+#view-account #my-payment-history summary{font-size:11px;padding:9px 0;color:var(--muted);cursor:pointer}
+#view-account .es-whatsnew-entry{margin-top:5px;font-size:13px}
+#view-account .es-tg-compact-wrap{margin:10px 0 18px}
+#view-account .es-tg-compact-wrap #account-tg-block{padding:10px 14px;margin:0;border:1px solid var(--line);background:#f5ece8;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#view-account .es-tg-compact-wrap #account-tg-block[hidden]{display:none!important}
+#view-account .es-tg-compact-wrap .es-service-header{margin:0}
+#view-account .es-tg-compact-wrap h3{margin:0;font-size:13px;font-weight:500;color:var(--rose)}
+#view-account .es-tg-compact-wrap .es-account-tg-status{font-size:11px;margin:0;color:var(--muted)}
+#view-account .es-tg-compact-wrap .es-account-tg-actions{display:flex;align-items:center;gap:8px;margin-left:auto;justify-content:flex-end;max-width:none}
+#view-account .es-tg-compact-wrap .es-account-tg-actions .btn{width:auto;min-height:30px;padding:5px 10px;font-size:11px;border-color:var(--line)}
+#view-account .es-tg-compact-wrap .es-account-tg-settings{width:auto;margin:0;font-size:11px}
+#view-account .es-tg-compact-wrap .es-account-tg-message{width:100%;font-size:11px;margin:0}
+#view-account .es-account-sections{margin:4px 0 14px}
+#view-account .es-account-sections button.active{border-bottom-color:var(--rose);color:var(--rose)}
+#view-account .reconciliation-tab{background:#f8f0ec;border-color:var(--line);min-height:40px}
+#view-account .reconciliation-tab.active{background:var(--rose);color:#fff;border-color:var(--rose)}
+#view-account .es-purchases-heading{border-top:1px solid var(--line);padding-top:16px;margin-top:3px}
+#view-account .es-purchases-heading h3{font-size:clamp(19px,2vw,25px);font-weight:500;line-height:1.3;margin:0 0 4px;letter-spacing:-.02em}
+#view-account .es-purchases-heading p{font-size:12px;margin:0;color:var(--muted);line-height:1.5}
+#view-account .es-marks-tools{margin:10px 0 11px}
+#view-account .es-marks-filter{gap:7px}
+#view-account .es-marks-filter button{padding:8px 12px;min-height:36px;border-radius:4px;font-size:12px;background:#f8f0ec;border-color:var(--line)}
+#view-account .es-marks-filter button.active{background:var(--rose);color:white}
+#view-account .es-marks-status{font-size:11px}
+#view-account .table-wrap{border-color:var(--line)}
+#view-account thead th{padding:10px 8px;background:var(--paper-2);font-size:11px}
+#view-account tbody td{padding:9px 8px;font-size:12px;line-height:1.4}
+#view-account tbody td.total{background:#f7eeea;color:var(--rose)}
+#view-account .es-mark-label{gap:6px;white-space:nowrap;font-size:11px}
+#view-account .es-mark-label input{accent-color:var(--rose)}
+#view-account .toolbar{margin:12px 0}
+#view-account .search{height:42px}
+.es-whatsnew-toast{display:none!important}
+#view-home .es-home-actions .btn.dark{background:var(--rose)!important;border-color:var(--rose)!important}
+#view-home .es-home-actions .btn.soft{background:#f8efec!important;color:var(--rose)!important;border-color:var(--line)!important}
+.es-home-shortcuts .es-shortcut-title>span,.es-header-cabinet span{color:inherit}
+.es-home-shortcuts .es-shortcut-title>span{font-size:0}
+.es-home-shortcuts .es-shortcut-title>span::after{content:'→';font-size:19px;color:var(--rose);font-weight:400}
+.es-editorial-picture{overflow:hidden}
+.es-editorial-picture>img{width:100%;height:100%;object-fit:contain;display:block}
+@media(max-width:860px){
+ #view-account .container{padding-inline:16px}
+ #view-account .account{padding:12px 0 45px}
+ #view-account .account-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,43%);gap:10px;margin-bottom:12px}
+ #view-account .account-top h2{font-size:clamp(25px,6.1vw,38px);letter-spacing:-.045em;line-height:1.06}
+ #view-account .es-account-nick{display:block!important;font-size:12px;margin-bottom:8px}
+ #view-account .balance{padding:12px 11px}
+ #view-account .balance span{font-size:10px;margin-bottom:4px}
+ #view-account .balance strong{font-size:clamp(25px,6vw,36px);margin:0 0 8px;line-height:1.08}
+ #view-account #payment-open{min-height:38px;padding:6px 5px;font-size:10px;line-height:1.25}
+ #view-account .es-balance-payment .admin-message{font-size:10px;padding:6px}
+ #view-account #my-payment-history summary{font-size:10px}
+ #view-account .es-tg-compact-wrap{margin:9px 0 12px}
+ #view-account .es-tg-compact-wrap #account-tg-block{padding:9px 10px;gap:6px}
+ #view-account .es-tg-compact-wrap h3{font-size:12px}
+ #view-account .es-tg-compact-wrap .es-account-tg-status{font-size:10px}
+ #view-account .es-account-sections{margin:4px 0 10px}
+ #view-account .reconciliation-tabs{display:flex;gap:7px;margin:0 0 11px}
+ #view-account .reconciliation-tab{width:auto;flex:1;min-height:38px;font-size:11px;padding:5px 8px}
+ #view-account .es-purchases-heading{padding-top:12px}
+ #view-account .es-purchases-heading h3{font-size:20px}
+ #view-account .es-marks-tools{gap:5px;margin:9px 0}
+ #view-account .es-marks-filter{gap:5px}
+ #view-account .es-marks-filter button{font-size:11px;padding:5px 9px;min-height:35px}
+ #view-account .mobile-controls{margin:6px 0 9px;align-items:center}
+ #view-account .mobile-count{font-size:11px}
+ #view-account .cards{display:block}
+ #view-account .table-wrap{display:none}
+ #view-account .card-item.es-compact-product{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:center;min-height:92px;margin:0 0 7px;padding:9px 10px;background:rgba(255,255,255,.5);border:1px solid var(--line);border-radius:13px;box-shadow:none}
+ #view-account .es-product-thumb.mobile-thumb{width:52px;height:60px;border-radius:9px;color:var(--rose);background:#f4ebe7}
+ #view-account .es-product-thumb.mobile-thumb svg{width:28px;height:28px}
+ #view-account .es-product-thumb.mobile-thumb img{width:100%;height:100%;object-fit:cover}
+ #view-account .es-product-content{min-width:0;display:grid;gap:4px}
+ #view-account .es-product-top{display:flex;align-items:start;justify-content:space-between;gap:7px;min-width:0}
+ #view-account .es-product-top .card-model{font-size:13px;line-height:1.2;font-weight:600;min-width:0;overflow-wrap:anywhere;flex:1}
+ #view-account .es-product-size{font-size:11px;color:var(--muted);font-weight:400}
+ #view-account .es-product-total{font-size:15px;line-height:1.2;color:var(--rose);white-space:nowrap;flex-shrink:0;font-weight:600}
+ #view-account .es-product-finance{display:flex;gap:4px 9px;align-items:center;flex-wrap:wrap;font-size:10px;line-height:1.3;color:var(--muted)}
+ #view-account .es-product-finance>span+span{border-left:1px solid var(--line);padding-left:8px}
+ #view-account .es-product-finance .mobile-meta-link{display:inline-flex!important;padding:0;border:0;min-width:0;font-size:10px;color:var(--rose)}
+ #view-account .es-product-finance .mobile-meta-link svg{display:none}
+ #view-account .es-product-bottom{display:flex;gap:4px 10px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line-soft);padding-top:4px;font-size:10px;line-height:1.2;color:var(--muted)}
+ #view-account .es-product-bottom>span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+ #view-account .es-product-bottom svg{width:12px;height:12px;flex:0 0 auto}
+ #view-account .es-product-mark{margin-left:auto}
+ #view-account .es-product-mark .es-mark-label{font-size:10px;gap:4px}
+ #view-account .es-product-mark .es-mark-label input{width:15px;height:15px}
+ #view-account .mobile-pagination .mobile-page-btn.active{background:var(--rose);border-color:var(--rose)}
+}
+@media(max-width:395px){
+ #view-account .account-top{grid-template-columns:minmax(0,1fr) 44%;gap:8px}
+ #view-account .account-top h2{font-size:24px}
+ #view-account .es-product-top .card-model{font-size:12px}
+ #view-account .es-product-total{font-size:13px}
+ #view-account .es-product-bottom{font-size:9px;gap:4px 7px}
+ #view-account .es-product-finance{font-size:9px}
+ #view-account .card-item.es-compact-product{grid-template-columns:44px minmax(0,1fr);padding:8px;gap:7px}
+ #view-account .es-product-thumb.mobile-thumb{width:44px;height:54px}
+}
 </style>
 </head>
 <body>
@@ -1930,24 +2109,26 @@
         </div>
         <div class="account-top">
           <div>
-            <div class="eyebrow">Личный кабинет</div>
-            <h2><span id="account-section-title">Сверка для</span><br><span id="account-name">клиента</span></h2>
-            <div class="hello" id="account-note">Загружаем персональную сверку…</div>
+            <h2><span id="account-section-title">Личный кабинет</span></h2>
+            <div class="hello es-account-nick">для <span id="account-name">клиента</span></div>
+            <div class="hello es-account-subnote" id="account-note">Загружаем персональную сверку…</div>
             <button type="button" class="es-whatsnew-entry" id="es-whatsnew-entry" aria-haspopup="dialog" aria-controls="es-whatsnew-dialog" hidden><span aria-hidden="true">♧</span> Новости <span class="es-whatsnew-count" id="es-whatsnew-count" hidden>1</span></button>
           </div>
-          <div class="balance"><span>К оплате</span><strong id="balance-total">0 ₽</strong></div>
+          <div class="balance"><span>К оплате</span><strong id="balance-total">0 ₽</strong>
+          <section id="client-payment-tools" class="client-payment-tools es-balance-payment" aria-label="Оплата и сообщения">
+            <div class="messenger-actions"><button type="button" class="btn rose" id="payment-open">Сообщить об оплате →</button><button type="button" class="btn soft" id="payment-status-refresh">Обновить статус оплаты</button></div>
+            <p class="admin-message" id="my-payment-message" role="status"></p>
+            <div id="my-payment-history"></div>
+          </section>
+          </div>
         </div>
 
-        <section id="account-tg-block" class="es-account-tg" aria-labelledby="account-tg-title" hidden>
-          <div><h3 id="account-tg-title">Уведомления в Telegram</h3><p>Узнавайте о прибытии посылок и выкупленных заказах в личных сообщениях.</p><div id="account-tg-status" class="es-account-tg-status" role="status" aria-live="polite"></div></div>
-          <div class="es-account-tg-actions"><button type="button" class="btn soft" id="account-tg-connect">Подключить Telegram →</button><a class="btn dark" id="account-tg-open" href="https://t.me" target="_blank" rel="noopener noreferrer" hidden>Открыть бота →</a><button type="button" class="btn soft" id="account-tg-check" hidden>Проверить подключение</button><button type="button" class="btn dark" id="account-tg-confirm" hidden>Это мой аккаунт · подключить</button><a class="es-account-tg-settings" href="#profile">Настройки уведомлений →</a></div>
-          <p id="account-tg-message" class="es-account-tg-message" role="status" aria-live="polite"></p>
-        </section>
-
-        <section id="client-payment-tools" class="client-payment-tools" aria-label="Сообщения об оплате">
-          <div class="messenger-actions"><button type="button" class="btn soft" id="payment-open">Сообщить об оплате</button><button type="button" class="btn soft" id="payment-status-refresh">Обновить статус оплаты</button></div><p class="admin-message" id="my-payment-message" role="status"></p><div id="my-payment-history"></div>
-        </section>
-
+        <div class="es-tg-compact-wrap">          <section id="account-tg-block" class="es-account-tg es-service-panel" aria-labelledby="account-tg-title" hidden>
+            <div class="es-service-header"><h3 id="account-tg-title">Уведомления в Telegram</h3></div>
+            <div class="es-account-tg-status" id="account-tg-status" role="status" aria-live="polite"></div>
+            <div class="es-account-tg-actions"><button type="button" class="btn soft" id="account-tg-connect">Подключить Telegram →</button><a class="btn dark" id="account-tg-open" href="https://t.me" target="_blank" rel="noopener noreferrer" hidden>Открыть бота →</a><button type="button" class="btn soft" id="account-tg-check" hidden>Проверить подключение</button><button type="button" class="btn dark" id="account-tg-confirm" hidden>Это мой аккаунт · подключить</button><a class="es-account-tg-settings" href="#profile">Настройки уведомлений →</a></div>
+            <p id="account-tg-message" class="es-account-tg-message" role="status" aria-live="polite"></p>
+          </section></div>
         <div class="es-account-sections" aria-label="Раздел личного кабинета">
           <button type="button" class="active" data-account-section="reconciliation" aria-pressed="true" aria-controls="account-reconciliation-panel">Моя сверка</button>
           <button type="button" data-account-section="parcels" aria-pressed="false" aria-controls="account-parcels-panel">Мои посылки</button>
@@ -1959,11 +2140,12 @@
         </div>
 
         <div id="account-reconciliation-panel">
+        <div class="es-purchases-heading"><div><h3>Полученные покупки <button type="button" class="es-mark-info" popovertarget="es-mark-explanation" aria-label="Что означает отметка о получении?">ⓘ</button></h3><p>Отмечайте галочкой вещи, которые вы фактически получили.</p></div></div>
         <div class="es-marks-tools">
           <div class="es-marks-filter" id="es-marks-filter" role="group" aria-label="Фильтр личных отметок">
-            <button type="button" data-es-marks-filter="all" class="active" aria-pressed="true">Все</button>
-            <button type="button" data-es-marks-filter="unmarked" aria-pressed="false">Не отмечено</button>
-            <button type="button" data-es-marks-filter="marked" aria-pressed="false">Отмечено</button>
+            <button type="button" data-es-marks-filter="all" class="active" aria-pressed="true">Все покупки</button>
+            <button type="button" data-es-marks-filter="unmarked" aria-pressed="false">Не отметила</button>
+            <button type="button" data-es-marks-filter="marked" aria-pressed="false">Получила</button>
           </div>
           <span id="es-marks-status" class="es-marks-status" role="status" aria-live="polite"></span>
         </div>
@@ -1983,7 +2165,7 @@
             <colgroup>
               <col style="width:8%"><col style="width:10%"><col style="width:21%"><col style="width:7%"><col style="width:6%"><col style="width:7%"><col style="width:9%"><col style="width:11%"><col style="width:11%"><col style="width:10%">
             </colgroup>
-            <thead><tr><th>Ссылка</th><th>Размер / цвет</th><th>Товар / модель</th><th class="num">Цена €</th><th class="num">Орг %</th><th class="num">Курс</th><th class="num">Итого, ₽</th><th>Дата выкупа</th><th>Номер посылки</th><th>Моя отметка <button type="button" class="es-mark-info" popovertarget="es-mark-explanation" aria-label="Пояснение к личной отметке" title="Что означает моя отметка?">ⓘ</button></th></tr></thead>
+            <thead><tr><th>Ссылка</th><th>Размер / цвет</th><th>Товар / модель</th><th class="num">Цена €</th><th class="num">Орг %</th><th class="num">Курс</th><th class="num">Итого, ₽</th><th>Дата выкупа</th><th>Номер посылки</th><th>Получила <button type="button" class="es-mark-info" popovertarget="es-mark-explanation" aria-label="Пояснение к личной отметке" title="Что означает моя отметка?">ⓘ</button></th></tr></thead>
             <tbody id="table-body"></tbody>
           </table>
         </div>
@@ -2512,7 +2694,7 @@ function esMarksStatus(message='',error=false){const el=document.getElementById(
 function esMarksInput(order){
  if(!esMarkEligible(order))return '<span style="color:var(--muted);font-size:11px">—</span>';
  const id=esMarkKey(order),checked=esMarks.has(id);
- return `<label class="es-mark-label"><input type="checkbox" data-es-mark-id="${escapeHtml(id)}" aria-label="Моя отметка: ${escapeHtml(order.model||'товар')}" ${checked?'checked':''} ${(!esMarksReady||esMarksBusy.has(id))?'disabled':''}><span>${checked?'Отмечено':'Отметить'}</span></label>`;
+ return `<label class="es-mark-label"><input type="checkbox" data-es-mark-id="${escapeHtml(id)}" aria-label="Моя отметка: ${escapeHtml(order.model||'товар')}" ${checked?'checked':''} ${(!esMarksReady||esMarksBusy.has(id))?'disabled':''}><span>Получила</span></label>`;
 }
 async function esLoadMarks(userId,kind){
  const revision=++esMarksRevision;
@@ -2521,7 +2703,7 @@ async function esLoadMarks(userId,kind){
  if(revision!==esMarksRevision||currentSession?.user?.id!==userId||currentReconciliationKind!==kind)return;
  if(error){esMarksStatus('Личные отметки недоступны. Проверьте установку SQL.',true);console.error('Personal marks load error:',error);return;}
  esMarks=new Set((data||[]).map(row=>String(row.order_id)));
- esMarksReady=true;esMarksStatus('Отмечено для себя: '+esMarks.size);
+ esMarksReady=true;esMarksStatus('Получено по моим отметкам: '+esMarks.size);
 }
 async function esToggleMark(input){
  const id=String(input.dataset.esMarkId||'');
@@ -2540,7 +2722,7 @@ async function esToggleMark(input){
      ?await query.upsert({user_id:userId,reconciliation_kind:kind,order_id:id,marked:true,updated_at:new Date().toISOString()},{onConflict:'user_id,reconciliation_kind,order_id'})
      :await query.delete().eq('user_id',userId).eq('reconciliation_kind',kind).eq('order_id',id);
    if(error)throw error;
-   if(revision===esMarksRevision)esMarksStatus('Отмечено для себя: '+esMarks.size);
+   if(revision===esMarksRevision)esMarksStatus('Получено по моим отметкам: '+esMarks.size);
  }catch(error){
    if(revision===esMarksRevision){if(checked)esMarks.delete(id);else esMarks.add(id);esMarksStatus('Не удалось сохранить отметку. Попробуйте ещё раз.',true);}
    console.error('Personal mark save error:',error);
@@ -2802,31 +2984,13 @@ function render(filter=''){
         ? `<a class="mobile-meta-item mobile-meta-link" href="${escapeHtml(r.link)}" target="_blank" rel="noopener">${metaIcon('link')}<span>Ссылка</span></a>`
         : `<span class="mobile-meta-item"></span>`;
 
-      return `<article class="card-item">
-        <div class="mobile-card-main">
-          <div class="mobile-thumb" data-order-id="${escapeHtml(r.id)}">${iconSvg(r.kind)}</div>
-          <div class="mobile-card-body">
-            <div class="mobile-title-row">
-              <div>
-                <div class="card-model">${escapeHtml(r.model || (r.kind==='payment'?'Оплата':'Позиция'))}</div>
-                ${r.size ? `<div class="card-size">${escapeHtml(r.size)}</div>` : ''}
-              </div>
-              <div class="mobile-chevron">›</div>
-            </div>
-            <div class="mobile-metrics">
-              <div class="mobile-metric"><span>Цена €</span><b>${formatNumber(r.price,2)}</b></div>
-              <div class="mobile-metric"><span>Орг %</span><b>${formatNumber(r.org,0)}</b></div>
-              <div class="mobile-metric"><span>Курс</span><b>${formatNumber(r.rate,2)}</b></div>
-              <div class="mobile-metric total"><span>Итого</span><b>${formatRub(r.total)} ₽</b></div>
-            </div>
-          </div>
+      return `<article class="card-item es-compact-product">
+        <div class="es-product-thumb mobile-thumb" data-order-id="${escapeHtml(r.id)}">${iconSvg(r.kind)}</div>
+        <div class="es-product-content">
+          <div class="es-product-top"><div class="card-model">${escapeHtml(r.model || (r.kind==='payment'?'Оплата':'Позиция'))}${r.size ? `<span class="es-product-size"> · ${escapeHtml(r.size)}</span>` : ''}</div><b class="es-product-total">${formatRub(r.total)} ₽</b></div>
+          <div class="es-product-finance"><span>Цена ${formatNumber(r.price,2)} €</span><span>Орг ${formatNumber(r.org,0)}%</span><span>Курс ${formatNumber(r.rate,2)}</span>${link}</div>
+          <div class="es-product-bottom"><span>${metaIcon('date')}${escapeHtml(formatDate(r.date))}</span><span>${metaIcon('parcel')}Посылка: ${escapeHtml(r.parcel || '—')}</span><span class="es-product-mark">${esMarksInput(r)}</span></div>
         </div>
-        <div class="mobile-card-meta">
-          <span class="mobile-meta-item">${metaIcon('date')}<span>${escapeHtml(formatDate(r.date))}</span></span>
-          <span class="mobile-meta-item">${metaIcon('parcel')}<span>Посылка: ${escapeHtml(r.parcel || '—')}</span></span>
-          ${link}
-        </div>
-        <div class="es-marked-card"><small>Моя отметка · только для себя <button type="button" class="es-mark-info" popovertarget="es-mark-explanation" aria-label="Пояснение к личной отметке" title="Что означает моя отметка?">ⓘ</button></small>${esMarksInput(r)}</div>
       </article>`;
     }).join('');
   }
@@ -3013,7 +3177,7 @@ function setAccountSection(section,remember=true){
  const parcels=accountSection==='parcels';
  document.getElementById('account-reconciliation-panel').hidden=parcels;
  document.getElementById('account-parcels-panel').hidden=!parcels;
- document.getElementById('account-section-title').textContent=parcels?'Посылки для':'Сверка для';
+ document.getElementById('account-section-title').textContent='Личный кабинет';
  document.querySelectorAll('[data-account-section]').forEach(button=>{
   const active=button.dataset.accountSection===accountSection;
   button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));
@@ -3381,6 +3545,7 @@ function tgPromptClose(snooze=false){
  tgPromptUser=null;if(dialog.open)dialog.close();
 }
 function maybeShowTgPrompt(data){
+ return; // No automatic Telegram dialog; manual connection remains available.
  const id=currentSession?.user?.id,prefs=accountTgPrefs;
  const connected=data.connected===true;
  const enabled=prefs?.social_notifications===true&&prefs?.messenger_preferences?.telegram===true;
@@ -6019,8 +6184,8 @@ for(const name of ['current','old'])document.getElementById('xlsx-drop-'+name).a
 });
 </script>
 <div id="es-mark-explanation" class="es-mark-explanation" popover="auto" role="note" aria-label="О личной отметке">
-  <div class="es-mark-popover-head"><strong>Моя отметка</strong><button type="button" popovertarget="es-mark-explanation" popovertargetaction="hide" aria-label="Закрыть подсказку">×</button></div>
-  <p>«Моя отметка» — только для вас: отмечайте фактически полученные вещи. Галочка не меняет учёт EUROPA SALE. Если указан номер посылки, по учёту администратора вещь считается полученной независимо от вашей отметки.</p>
+  <div class="es-mark-popover-head"><strong>Полученные покупки</strong><button type="button" popovertarget="es-mark-explanation" popovertargetaction="hide" aria-label="Закрыть подсказку">×</button></div>
+  <p>Отмечайте галочкой вещи, которые вы фактически получили. Это ваш личный список: отметки не меняют учёт EUROPA SALE. Если указан номер посылки, для администратора вещь считается полученной независимо от вашей галочки.</p>
 </div>
 
 <div id="es-whatsnew-toast" class="es-whatsnew-toast" role="status" aria-label="Непрочитанные новости сверки" hidden>
@@ -6063,7 +6228,7 @@ for(const name of ['current','old'])document.getElementById('xlsx-drop-'+name).a
     if(unread&&displayedFor!==id){
       displayedFor=id;
       // The message is shown once per page session. Dismissing it does not mark it read.
-      toast.hidden=false;
+      toast.hidden=true; // Only the unread badge remains visible.
     }
     if(!unread)toast.hidden=true;
   };
