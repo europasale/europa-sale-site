@@ -21,6 +21,74 @@
     .es-mark-popover-head button{border:0;background:none;font-size:26px;line-height:1;cursor:pointer;color:var(--muted);padding:4px 8px}
     .es-mark-explanation p{font-size:14px;line-height:1.7;color:var(--muted);margin:16px 0 0}
     @media(max-width:600px){.es-mark-explanation[popover]{padding:22px 20px}.es-mark-explanation p{font-size:13px}}
+
+/* ES 2026-12-01 / approved greige + muted burgundy design, across screen sizes. */
+:root{
+  --bg:#f7f6f2;--paper:#fdfcf9;--paper-2:#efede8;
+  --text:#302e2c;--muted:#77736e;--muted-2:#a29d97;
+  --line:#dcd8d2;--line-soft:#eae7e2;
+  --rose:#86505d;--rose-dark:#75414e;--black:#86505d;
+  --green:#775e56;
+  --es-secondary:#e4e1dc;--es-secondary-hover:#d9d5cf;
+  --es-secondary-border:#d9d3cd;
+}
+html,body,body.account-mode,#view-account.active{background:var(--bg)!important}
+/* Primary actions keep the muted burgundy brand color. */
+.btn.dark,.btn.rose,.es-header-cabinet,.nav .primary,.es-calc-submit,
+.es-buyout-submit,.es-whatsnew-open,.es-whatsnew-done,
+#view-account #payment-open{background:var(--rose)!important;border-color:var(--rose)!important;color:#fff!important}
+/* Secondary actions: greige fills, without competing with the payment button. */
+.btn.soft,.reconciliation-tab,.es-parcel-statuses button,
+.es-marks-filter button,.es-import-switch button,.es-local-nav button,
+.admin-tab,.es-payment-batch .mini-action,
+#view-account .reconciliation-tab,#view-account .es-marks-filter button,
+#view-account .es-tg-compact-wrap .es-account-tg-actions .btn.soft{
+ background:var(--es-secondary)!important;
+ border-color:var(--es-secondary-border)!important;
+ color:var(--text)!important;
+ box-shadow:none!important;
+}
+.btn.soft:hover,.reconciliation-tab:hover,.es-parcel-statuses button:hover,
+.es-marks-filter button:hover,.admin-tab:hover,
+#view-account .reconciliation-tab:hover,
+#view-account .es-marks-filter button:hover{
+ background:var(--es-secondary-hover)!important;
+}
+/* Current section is visible but soft, and not a bright red stripe. */
+#view-account .reconciliation-tab.active,
+#view-account .es-marks-filter button.active,
+.reconciliation-tab.active,.es-parcel-statuses button.active,
+.es-marks-filter button.active,.es-import-switch button.active,
+.admin-tab.active{
+ background:var(--rose)!important;border-color:var(--rose)!important;color:#fff!important;
+}
+#view-account .es-marks-filter button:not(.active){background:var(--es-secondary)!important}
+#view-account .reconciliation-tab{border-radius:8px;line-height:1.35;font-weight:500;min-width:0}
+#view-account .es-marks-filter button{border-radius:7px}
+#view-account .es-account-sections button.active{border-bottom-color:var(--rose);color:var(--text)}
+#view-account .balance{background:var(--paper)!important;border-color:var(--line)!important}
+#view-account .balance strong{color:var(--rose)!important}
+#view-account .es-tg-compact-wrap #account-tg-block{background:#eeece7!important;border-color:var(--line)!important}
+#view-account .es-tg-compact-wrap h3{color:var(--text)!important}
+#view-account .es-product-total{color:var(--rose)!important}
+#view-account .card-item.es-compact-product{background:var(--paper)!important;border-color:var(--line)!important}
+#view-account .es-product-thumb.mobile-thumb{background:#efede8!important;color:var(--rose)!important}
+#view-account .es-balance-payment .admin-message.info,
+.admin-message.info,.login-message.info{background:#f2efe9!important;color:#685d57!important;border-left-color:var(--rose)!important}
+#view-account tbody td.total{background:#f4f1ec!important;color:var(--rose)!important}
+#view-account thead th{background:#efede8!important}
+#view-home .es-home-actions .btn.soft{background:var(--es-secondary)!important;color:var(--text)!important;border-color:var(--es-secondary-border)!important}
+#view-home .es-home-actions .btn.dark{background:var(--rose)!important;border-color:var(--rose)!important}
+#view-account .es-whatsnew-count{background:var(--rose)!important}
+@media(max-width:860px){
+ #view-account .reconciliation-tabs{gap:6px;max-width:100%;min-width:0}
+ #view-account .reconciliation-tab{padding:9px 5px;min-height:44px;font-size:clamp(10px,2.7vw,12px);overflow-wrap:normal}
+ #view-account #payment-open{min-width:0!important;max-width:100%!important}
+}
+@media(max-width:380px){
+ #view-account .reconciliation-tabs{gap:4px}
+ #view-account .reconciliation-tab{font-size:10px;padding:7px 3px}
+}
 </style>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="referrer" content="no-referrer" />
@@ -1507,6 +1575,83 @@ body,body.account-mode,#view-account.active{background:var(--bg)}
  #view-account .card-item.es-compact-product{grid-template-columns:44px minmax(0,1fr);padding:8px;gap:7px}
  #view-account .es-product-thumb.mobile-thumb{width:44px;height:54px}
 }
+
+/* EUROPA SALE / responsive layout hotfix / 2026-12-01 */
+:root{
+ --bg:#f7f5ef;--paper:#fffdf9;--paper-2:#f0ece5;
+ --text:#302b29;--muted:#77706b;--muted-2:#a29a94;
+ --line:#ddd5cb;--line-soft:#eae5dd;
+ --rose:#925b68;--rose-dark:#814956;--black:#925b68;
+ --green:#775e56;
+}
+html,body{max-width:100%;margin:0}
+body,body.account-mode,#view-account.active{background:var(--bg)!important}
+#view-account,#view-account .container,#view-account .account-top,#view-account .balance,
+#view-account .es-tg-compact-wrap,#view-account #account-tg-block,
+#view-account .es-balance-payment,#view-account .es-balance-payment .messenger-actions{min-width:0;max-width:100%;box-sizing:border-box}
+#view-account .balance>.es-balance-payment{width:100%;max-width:100%}
+#view-account #payment-open{min-width:0!important;max-width:100%;width:100%!important;box-sizing:border-box;overflow-wrap:anywhere;white-space:normal}
+#view-account .es-balance-payment .messenger-actions .btn{min-width:0!important;max-width:100%}
+#view-account .es-tg-compact-wrap #account-tg-block{background:#eee9e1!important}
+#view-account .es-tg-compact-wrap .es-account-tg-actions{min-width:0;max-width:100%;flex-wrap:wrap}
+#view-account .es-tg-compact-wrap .es-account-tg-actions .btn{min-width:0!important;max-width:100%;white-space:normal}
+#view-account .es-balance-payment .admin-message.info{background:#f3eee6!important;color:#6b5753!important}
+#view-account .es-purchases-heading{border-color:var(--line)}
+#view-account .es-marks-filter button:not(.active){background:#f1eee8!important}
+#view-account .es-compact-product{background:#fffdf9!important}
+#view-account .es-product-thumb.mobile-thumb{background:#f0ede7!important}
+@media (max-width:860px){
+ #view-account .account-top{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:12px!important;align-items:start}
+ #view-account .account-top>div:first-child{min-width:0;max-width:100%}
+ #view-account .balance{min-width:0!important;width:100%!important;padding:13px!important}
+ #view-account .balance strong{font-size:clamp(23px,6vw,34px)!important}
+ #view-account .es-balance-payment #payment-open{font-size:11px!important;line-height:1.35;padding:9px 5px!important;min-height:42px}
+ #view-account .es-balance-payment .admin-message{font-size:10px!important;overflow-wrap:anywhere}
+ #view-account .es-tg-compact-wrap #account-tg-block{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;padding:10px 12px!important}
+ #view-account .es-tg-compact-wrap .es-service-header{grid-column:1;min-width:0}
+ #view-account .es-tg-compact-wrap .es-account-tg-status{grid-column:1;min-width:0;overflow-wrap:anywhere}
+ #view-account .es-tg-compact-wrap .es-account-tg-actions{grid-column:2;grid-row:1 / span 2;display:flex;flex-direction:column;align-items:flex-end;margin-left:0;gap:5px}
+ #view-account .es-tg-compact-wrap .es-account-tg-actions .btn{padding:6px 9px!important;min-height:32px!important}
+ #view-account .es-tg-compact-wrap .es-account-tg-message{grid-column:1/-1}
+ #view-account .es-account-sections,#view-account .reconciliation-tabs,#view-account .es-marks-filter{max-width:100%;min-width:0;flex-wrap:wrap}
+ #view-account .es-marks-tools{min-width:0;max-width:100%}
+ #view-account .card-item.es-compact-product{min-width:0;max-width:100%}
+ #view-account .es-product-content,#view-account .es-product-top,#view-account .es-product-bottom{min-width:0;max-width:100%}
+}
+@media (max-width:540px){
+ #view-account .account-top{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+ #view-account .balance{display:grid;grid-template-columns:minmax(0,1fr) minmax(125px,43%);column-gap:12px;align-items:start}
+ #view-account .balance>span{grid-column:1;grid-row:1;margin:0!important}
+ #view-account .balance>strong{grid-column:1;grid-row:2;margin:0!important;font-size:clamp(30px,8vw,40px)!important}
+ #view-account .balance>.es-balance-payment{grid-column:2;grid-row:1 / span 2;align-self:center;min-width:0}
+ #view-account .es-balance-payment #payment-open{min-width:0!important;font-size:11px!important}
+ #view-account .es-balance-payment .admin-message,#view-account #my-payment-history{grid-column:1/-1}
+ #view-account .es-tg-compact-wrap #account-tg-block{display:flex;align-items:center;gap:6px 9px;flex-wrap:wrap}
+ #view-account .es-tg-compact-wrap .es-account-tg-actions{display:flex;align-items:center;flex-direction:row;flex-wrap:wrap;margin-left:0}
+ #view-account .es-tg-compact-wrap .es-account-tg-actions .btn{font-size:10px!important}
+ #view-account .es-tg-compact-wrap .es-account-tg-settings{font-size:10px!important}
+}
+@media (max-width:360px){
+ #view-account .balance{grid-template-columns:minmax(0,1fr);gap:8px}
+ #view-account .balance>span,#view-account .balance>strong,#view-account .balance>.es-balance-payment{grid-column:1;grid-row:auto}
+ #view-account .es-marks-filter button{padding:6px!important;font-size:10px!important}
+}
+
+/* ES 2026-12-01: three clear reconciliation tabs; received is a separate customer-only list. */
+#view-account .reconciliation-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;max-width:900px}
+#view-account .reconciliation-tab{min-width:0;width:100%;font-size:clamp(11px,1vw,13px);padding:10px 7px;line-height:1.35;white-space:normal}
+#account-reconciliation-panel [data-received-only]{display:none!important}
+#account-reconciliation-panel.es-received-mode [data-received-only]{display:block!important}
+#account-reconciliation-panel:not(.es-received-mode) .es-product-mark{display:none!important}
+#account-reconciliation-panel:not(.es-received-mode) .table-wrap th:last-child,
+#account-reconciliation-panel:not(.es-received-mode) .table-wrap td:last-child,
+#account-reconciliation-panel:not(.es-received-mode) .table-wrap col:last-child{display:none!important}
+#account-reconciliation-panel.es-received-mode .es-marks-tools{display:flex!important}
+@media(max-width:860px){
+ #view-account .reconciliation-tabs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:0 0 11px}
+ #view-account .reconciliation-tab{width:100%;min-height:44px;font-size:clamp(10px,2.65vw,12px);padding:6px 3px;letter-spacing:-.01em}
+ #account-reconciliation-panel.es-received-mode .es-marks-tools{display:block!important}
+}
 </style>
 </head>
 <body>
@@ -2137,11 +2282,12 @@ body,body.account-mode,#view-account.active{background:var(--bg)}
         <div class="reconciliation-tabs" id="reconciliation-tabs" aria-label="Выбор сверки">
           <button class="reconciliation-tab active" type="button" data-reconciliation="current">Актуальная сверка</button>
           <button class="reconciliation-tab" type="button" data-reconciliation="old">Старая сверка</button>
+          <button class="reconciliation-tab" type="button" data-reconciliation="received" aria-pressed="false">Полученные покупки</button>
         </div>
 
         <div id="account-reconciliation-panel">
-        <div class="es-purchases-heading"><div><h3>Полученные покупки <button type="button" class="es-mark-info" popovertarget="es-mark-explanation" aria-label="Что означает отметка о получении?">ⓘ</button></h3><p>Отмечайте галочкой вещи, которые вы фактически получили.</p></div></div>
-        <div class="es-marks-tools">
+        <div class="es-purchases-heading" data-received-only><div><h3>Полученные покупки <button type="button" class="es-mark-info" popovertarget="es-mark-explanation" aria-label="Что означает отметка о получении?">ⓘ</button></h3><p>Отмечайте галочкой вещи, которые вы фактически получили.</p></div></div>
+        <div class="es-marks-tools" data-received-only>
           <div class="es-marks-filter" id="es-marks-filter" role="group" aria-label="Фильтр личных отметок">
             <button type="button" data-es-marks-filter="all" class="active" aria-pressed="true">Все покупки</button>
             <button type="button" data-es-marks-filter="unmarked" aria-pressed="false">Не отметила</button>
@@ -2649,10 +2795,12 @@ function esRestoreEntryNavigation(){
 function esRememberRoute(){try{if(esOrdinaryHash(location.hash))sessionStorage.setItem('es:last-route:v1',location.hash);}catch(_){} }
 function esReadWorkspace(area){try{return JSON.parse(sessionStorage.getItem('es:workspace:v1:'+currentSession.user.id+':'+area)||'{}')||{};}catch(_){return {};}}
 function esSaveWorkspace(area,value){if(!currentSession?.user?.id)return;try{sessionStorage.setItem('es:workspace:v1:'+currentSession.user.id+':'+area,JSON.stringify(value));}catch(_){} }
-function esSaveAccountWorkspace(){esSaveWorkspace('account',{section:accountSection,kind:currentReconciliationKind,status:parcelStatus});}
+function esSaveAccountWorkspace(){esSaveWorkspace('account',{section:accountSection,kind:currentReconciliationKind,view:esReconciliationView,status:parcelStatus});}
 function esRestoreAccountWorkspace(){
  const saved=esReadWorkspace('account');
  currentReconciliationKind=saved.kind==='old'?'old':'current';
+ esReconciliationView=saved.view==='received'?'received':currentReconciliationKind;
+ if(esReconciliationView==='received')currentReconciliationKind='current';
  parcelStatus=saved.status==='ready'?'ready':'bought';
  updateReconciliationTabs();
  setAccountSection(saved.section==='parcels'?'parcels':'reconciliation');
@@ -2679,6 +2827,7 @@ let accountRequestRevision = 0;
 let accountActiveRequest = null;
 const ACCOUNT_CACHE_MS = 15000;
 let currentReconciliationKind = 'current';
+let esReconciliationView = 'current';
 let mobilePage = 1;
 const MOBILE_PAGE_SIZE = 10;
 const productImageCache = new Map();
@@ -2940,7 +3089,7 @@ function render(filter=''){
   const q=String(filter || '').trim().toLowerCase();
   const filtered=rows.filter(r=>[
     r.link,r.size,r.model,r.price,r.org,r.rate,r.total,r.date,r.parcel
-  ].join(' ').toLowerCase().includes(q) && (esMarksFilter==='all' || (esMarkEligible(r) && (esMarksFilter==='marked'?esMarks.has(esMarkKey(r)):!esMarks.has(esMarkKey(r))))));
+  ].join(' ').toLowerCase().includes(q) && (esReconciliationView!=='received' || (esMarkEligible(r) && (esMarksFilter==='all' || (esMarksFilter==='marked'?esMarks.has(esMarkKey(r)):!esMarks.has(esMarkKey(r)))))));
 
   const isMobile=window.matchMedia('(max-width:860px)').matches;
   const totalPages=Math.max(1,Math.ceil(filtered.length/MOBILE_PAGE_SIZE));
@@ -3124,25 +3273,36 @@ async function loadMyOrders(force=false){
 
 function updateReconciliationTabs(){
   paymentScope();
+  const received=esReconciliationView==='received';
+  const panel=document.getElementById('account-reconciliation-panel');
+  if(panel)panel.classList.toggle('es-received-mode',received);
   document.querySelectorAll('[data-reconciliation]').forEach(btn=>{
-    btn.classList.toggle('active',btn.dataset.reconciliation===currentReconciliationKind);
+    const active=btn.dataset.reconciliation===esReconciliationView;
+    btn.classList.toggle('active',active);
+    btn.setAttribute('aria-pressed',String(active));
   });
 }
 
 document.querySelectorAll('[data-reconciliation]').forEach(btn=>{
   btn.addEventListener('click',async()=>{
-    const kind=btn.dataset.reconciliation==='old' ? 'old' : 'current';
-    if(kind===currentReconciliationKind) return;
+    const view=['old','received'].includes(btn.dataset.reconciliation)?btn.dataset.reconciliation:'current';
+    if(view===esReconciliationView)return;
+    const kind=view==='old'?'old':'current';
+    const changedKind=kind!==currentReconciliationKind;
+    esReconciliationView=view;
     currentReconciliationKind=kind;
-    ++esMarksRevision;esMarks=new Set();esMarksReady=false;esMarksBusy.clear();
-    esSaveAccountWorkspace();
-    accountLoadedForUserId=null;
-    rows=[];
     mobilePage=1;
     const search=document.getElementById('search');
-    if(search) search.value='';
+    if(search)search.value='';
+    esSaveAccountWorkspace();
     updateReconciliationTabs();
-    await loadMyOrders(true);
+    if(changedKind){
+      ++esMarksRevision;esMarks=new Set();esMarksReady=false;esMarksBusy.clear();
+      accountLoadedForUserId=null;rows=[];
+      await loadMyOrders(true);
+    }else{
+      render('');
+    }
   });
 });
 updateReconciliationTabs();
@@ -4407,6 +4567,7 @@ supabaseClient.auth.onAuthStateChange((event,session)=>{
     accountLoadedForUserId=null;
     profileClientCache=null;
     currentReconciliationKind='current';
+    esReconciliationView='current';
     updateReconciliationTabs();
     clearAdminState();
   }
