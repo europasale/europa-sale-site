@@ -106,6 +106,38 @@ html,body,body.account-mode,#view-account.active{background:var(--bg)!important}
   #view-account .container.account{padding-inline:14px!important;}
 }
 
+
+/* ES 2026-12-01: payment history fills the entire balance card. */
+#view-account .balance .es-balance-payment,
+#view-account .balance .es-payment-details,
+#view-account .balance .es-payment-details[open],
+#view-account .balance #my-payment-message,
+#view-account .balance #my-payment-history,
+#view-account .balance #my-payment-history details,
+#view-account .balance #my-payment-history .payment-history-item{
+  display:block;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+}
+#view-account .balance .es-payment-details {margin:9px 0 0!important;}
+#view-account .balance .es-payment-details>summary {
+  display:list-item!important;
+  width:100%!important;
+  box-sizing:border-box!important;
+  white-space:normal!important;
+}
+#view-account .balance #my-payment-message {
+  margin:8px 0!important;
+  padding:10px 12px!important;
+  line-height:1.55!important;
+  overflow-wrap:break-word;
+  word-break:normal;
+}
+#view-account .balance #my-payment-history,
+#view-account .balance #my-payment-history .payment-history-item{overflow-wrap:break-word;word-break:normal;}
+#view-account .balance #my-payment-history details{margin-top:8px;}
 </style>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="referrer" content="no-referrer" />
@@ -1869,6 +1901,65 @@ html,body,body.account-mode,#view-account.active{background-color:#F8F3F1!import
 #view-account #search{display:none!important}
 #view-account .toolbar{display:flex!important;justify-content:flex-end!important;align-items:center!important;min-height:0!important;margin:2px 0 7px!important}
 #view-account .toolbar .small-meta{margin-left:auto!important}
+
+/* ES 2026-12-01: mobile balance/history must use full content width. */
+#view-account .balance .es-payment-details,
+#view-account .balance #my-payment-message,
+#view-account .balance #my-payment-history,
+#view-account .balance #my-payment-history details,
+#view-account .balance #my-payment-history .payment-history-item {
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+  overflow-wrap:anywhere;
+}
+#view-account .balance .es-payment-details>summary {
+  display:list-item!important;
+  width:100%!important;
+  max-width:100%!important;
+  white-space:normal!important;
+}
+@media (max-width:800px) {
+  #view-account .account-top {
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:10px!important;
+  }
+  #view-account .balance {
+    display:block!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    grid-column:1 / -1!important;
+    padding:12px 14px!important;
+    box-sizing:border-box!important;
+  }
+  #view-account .balance>.es-balance-payment,
+  #view-account .balance .es-payment-details {
+    display:block!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+  }
+  #view-account .balance #payment-open {
+    display:block!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+  }
+  #view-account .balance .es-payment-details[open] #my-payment-message {
+    display:block!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    padding:9px 11px!important;
+    margin:7px 0!important;
+    font-size:12px!important;
+    line-height:1.45!important;
+  }
+  #view-account #my-payment-history .payment-history-item{font-size:12px!important;line-height:1.5!important}
+}
 </style>
 </head>
 <body>
@@ -2474,7 +2565,7 @@ html,body,body.account-mode,#view-account.active{background-color:#F8F3F1!import
             <h2><span id="account-section-title">Личный кабинет</span></h2>
             <div class="hello es-account-nick">для <span id="account-name">клиента</span></div>
             <div class="hello es-account-subnote" id="account-note">Загружаем персональную сверку…</div>
-            <button type="button" class="es-whatsnew-entry" id="es-whatsnew-entry" aria-haspopup="dialog" aria-controls="es-whatsnew-dialog" hidden><span aria-hidden="true">♧</span> Новости <span class="es-whatsnew-count" id="es-whatsnew-count" hidden>1</span></button>
+            <button type="button" class="es-whatsnew-entry" id="es-whatsnew-entry" aria-haspopup="dialog" aria-controls="es-whatsnew-dialog" hidden><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="color:var(--rose);vertical-align:-3px"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg> Новости <span class="es-whatsnew-count" id="es-whatsnew-count" hidden>1</span></button>
           </div>
           <div class="balance"><span>К оплате</span><strong id="balance-total">0 ₽</strong>
           <section id="client-payment-tools" class="client-payment-tools es-balance-payment" aria-label="Оплата и сообщения">
