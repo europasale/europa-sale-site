@@ -178,6 +178,34 @@ html,body,body.account-mode,#view-account.active{background:var(--bg)!important}
  .es-editorial-layout-wide>.es-editorial-card-content{padding:0}
  .es-editorial-layout-wide .es-editorial-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* EUROPA SALE: login form refinements, 2026-12-03. No authentication behavior changes. */
+#view-login .login-wrap{display:flex;justify-content:center;align-items:flex-start;min-height:calc(100vh - 100px);padding:56px 20px 70px;box-sizing:border-box}
+#view-login .es-auth-card{width:min(520px,100%);margin:0 auto;padding:32px 32px 28px;border:1px solid var(--line);background:rgba(255,255,255,.18);box-sizing:border-box}
+#view-login .es-auth-card .eyebrow{font-size:11px;letter-spacing:.13em;margin-bottom:16px}
+#view-login .es-auth-card h2{font-size:clamp(34px,4vw,47px);line-height:1.12;letter-spacing:-.045em;margin:0 0 8px}
+#view-login .es-auth-card .lead{font-size:13px;line-height:1.5;margin:0 0 23px}
+#view-login .es-auth-card .field{display:block;width:100%;margin-bottom:16px;min-width:0}
+#view-login .es-auth-card .field label{display:block;font-size:13px;margin:0 0 8px}
+#view-login .es-auth-card .field input{display:block;width:100%;height:48px;box-sizing:border-box;min-width:0;padding:0 14px;border:1px solid var(--line);border-radius:0;font:inherit;font-size:14px}
+#view-login .es-auth-card .es-password-field{position:relative;display:block;width:100%;min-width:0}
+#view-login .es-auth-card .es-password-field input{width:100%;padding-right:100px}
+#view-login .es-auth-card .es-password-field button{position:absolute;top:50%;right:9px;transform:translateY(-50%);height:34px;min-width:72px;margin:0;padding:0 8px;border:0;border-radius:0;background:transparent;color:var(--rose-dark);font-size:12px;line-height:1;cursor:pointer;white-space:nowrap}
+#view-login .es-auth-card .es-password-field button:focus-visible{outline:2px solid var(--rose);outline-offset:1px}
+#view-login .es-auth-card .login-actions{margin-top:22px}
+#view-login .es-auth-card .login-actions .btn{min-height:48px;width:100%;min-width:0;padding:12px;font-size:14px}
+#view-login .es-auth-single-help{margin:12px 0 0;text-align:center}
+#view-login .es-auth-register-cta{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;text-align:center}
+#view-login .es-auth-register-cta a{margin-left:4px}
+#view-login .es-auth-registered{font-size:12px;text-align:center;margin-top:12px}
+#view-login .es-auth-help{font-size:12px;margin-top:18px;padding-top:14px;text-align:center}
+@media(max-width:600px){
+ #view-login .login-wrap{padding:24px 16px 46px;min-height:0}
+ #view-login .es-auth-card{padding:26px 18px 22px}
+ #view-login .es-auth-card h2{font-size:36px}
+ #view-login .es-auth-card .field input{font-size:16px}
+ #view-login .es-auth-register-cta a{display:inline;margin:0 0 0 4px}
+}
 </style>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="referrer" content="no-referrer" />
@@ -2548,7 +2576,6 @@ html,body,body.account-mode,#view-account.active{background-color:#F8F3F1!import
         <h2>Личный кабинет</h2>
         <p class="lead">Ваши покупки, посылки и сверка — в одном месте.</p>
         <div id="auth-signin">
-          <h3 tabindex="-1">Вход в личный кабинет</h3>
           <form id="login-form" novalidate>
             <div class="field"><label for="login">Ваш email или постоянный Ник</label><input id="login" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Email или Ник EUROPA SALE"></div>
             <div class="field"><label for="password">Пароль</label><div class="es-password-field"><input id="password" type="password" autocomplete="current-password"><button id="login-password-toggle" type="button" aria-controls="password" aria-pressed="false">Показать</button></div></div>
