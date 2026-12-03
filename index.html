@@ -2001,6 +2001,88 @@ html,body,body.account-mode,#view-account.active{background-color:#F8F3F1!import
   }
   #view-account #my-payment-history .payment-history-item{font-size:12px!important;line-height:1.5!important}
 }
+
+/* EUROPA SALE / EDITORIAL: one horizontal editorial layout on every screen / 2026-12-01 */
+#view-home .es-editorial-grid,
+#view-home #es-editorial-teaser-grid,
+#es-ed-preview.es-editorial-grid {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:20px;
+  align-items:stretch;
+}
+#view-home .es-editorial-grid>.es-editorial-card,
+#es-ed-preview.es-editorial-grid>.es-editorial-card {
+  grid-column:1/-1;
+  display:grid;
+  grid-template-columns:minmax(0,40%) minmax(0,1fr);
+  align-items:start;
+  gap:clamp(16px,2.4vw,36px);
+  padding:0 0 20px;
+  border-bottom:1px solid var(--line);
+  min-width:0;
+}
+#view-home .es-editorial-card>.es-editorial-picture,
+#es-ed-preview .es-editorial-card>.es-editorial-picture {
+  width:100%;
+  aspect-ratio:16/10;
+  min-height:0;
+  overflow:hidden;
+  background:var(--paper-2);
+}
+#view-home .es-editorial-card>.es-editorial-picture img,
+#es-ed-preview .es-editorial-card>.es-editorial-picture img {
+  display:block;
+  width:100%; height:100%;
+  object-fit:contain;
+}
+#view-home .es-editorial-card>.es-editorial-card-content,
+#es-ed-preview .es-editorial-card>.es-editorial-card-content {min-width:0;padding:0;}
+#view-home .es-editorial-card .es-editorial-meta {margin:0 0 7px;}
+#view-home .es-editorial-card h3 {font-size:clamp(20px,2vw,29px);line-height:1.26;}
+#view-home .es-editorial-card .es-editorial-summary {font-size:14px;line-height:1.55;}
+#view-home .es-editorial-card .es-editorial-gallery {grid-template-columns:repeat(2,minmax(0,1fr));}
+@media (max-width:760px){
+ #view-home .es-editorial-grid,#view-home #es-editorial-teaser-grid,#es-ed-preview.es-editorial-grid{gap:16px;}
+ #view-home .es-editorial-grid>.es-editorial-card,
+ #es-ed-preview.es-editorial-grid>.es-editorial-card{
+   grid-template-columns:minmax(0,37%) minmax(0,1fr) !important;
+   gap:12px !important;
+   align-items:start;
+   padding:0 0 15px;
+ }
+ #view-home .es-editorial-card>.es-editorial-picture,
+ #es-ed-preview .es-editorial-card>.es-editorial-picture{aspect-ratio:4/5 !important;}
+ #view-home .es-editorial-card h3{font-size:clamp(15px,4.2vw,20px);line-height:1.28;margin:0 0 7px;}
+ #view-home .es-editorial-card .es-editorial-meta{font-size:9px;line-height:1.35;letter-spacing:.02em;margin:0 0 5px;}
+ #view-home .es-editorial-card .es-editorial-summary{font-size:11px;line-height:1.45;margin:0 0 7px;}
+ #view-home .es-editorial-card .es-editorial-price{font-size:13px;margin:0 0 5px;}
+ #view-home .es-editorial-card .es-editorial-price small{font-size:9px;line-height:1.3;}
+ #view-home .es-editorial-card .es-editorial-details>summary{font-size:10px;min-height:36px;padding:7px 0;}
+ #view-home .es-editorial-card .es-editorial-details>summary::after{font-size:18px;}
+ #view-home .es-editorial-card .es-editorial-action{font-size:9px;line-height:1.35;min-height:32px;padding:7px 0;}
+ #view-home .es-editorial-card .es-editorial-body{font-size:12px;line-height:1.5;}
+ #view-home .es-editorial-card .es-editorial-badge{left:5px;top:5px;padding:3px 5px;font-size:9px;}
+}
+
+/* ES: entry screen as a single clear sign-in form, 2026-12-03. */
+#view-login .login-wrap{padding-top:42px;padding-bottom:58px}
+#view-login .es-auth-card{width:min(560px,100%);box-sizing:border-box}
+#view-login .es-auth-card h2{font-size:clamp(34px,5vw,52px);margin-bottom:10px}
+#view-login .es-auth-card .lead{margin-bottom:26px;font-size:14px}
+#view-login #auth-signin,#view-login #auth-email{max-width:100%}
+#view-login #auth-signin>h3{font-size:18px;margin:0 0 18px;font-weight:500}
+#view-login #auth-signin .login-actions{margin-top:18px}
+#view-login #auth-signin .login-actions .btn{width:100%;min-width:0;border-radius:0}
+#view-login .es-auth-single-help{margin:12px 0 0}
+#view-login .es-auth-single-help .es-auth-back{margin:0;font-size:13px;color:var(--rose);text-decoration:none}
+#view-login .es-auth-register-cta{margin-top:24px;padding-top:20px;border-top:1px solid var(--line);font-size:15px;line-height:1.55}
+#view-login .es-auth-register-cta a{display:inline-block;margin-left:5px;color:var(--rose);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+#view-login .es-auth-registered{margin-top:12px;line-height:1.5;color:var(--muted);font-size:12px}
+#view-login .es-auth-textbutton{background:none;border:0;padding:0;color:var(--rose);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#view-login .es-auth-help{margin-top:20px;padding-top:14px;font-size:12px}
+#view-login button,#view-login .btn,#view-login input{border-radius:0}
+@media(max-width:600px){#view-login .login-wrap{padding:25px 20px 50px}#view-login .es-auth-card{padding:28px 0}#view-login .es-auth-register-cta a{margin-left:0}}
 </style>
 </head>
 <body>
@@ -2465,31 +2547,20 @@ html,body,body.account-mode,#view-account.active{background-color:#F8F3F1!import
         <div class="eyebrow">EUROPA SALE · личный кабинет</div>
         <h2>Личный кабинет</h2>
         <p class="lead">Ваши покупки, посылки и сверка — в одном месте.</p>
-        <div id="auth-choose" class="es-auth-options">
-          <div class="es-auth-option"><h3>У меня уже есть пароль</h3><p>Войдите с данными, которые использовали при регистрации.</p><button class="btn rose" type="button" data-auth-step="signin">Войти →</button></div>
-          <div class="es-auth-option"><h3>Я впервые на сайте</h3><p>Создайте кабинет или установите пароль, если вас уже зарегистрировал администратор.</p><button class="btn soft" type="button" data-auth-step="first">Начать →</button></div>
-        </div>
-        <div id="auth-signin" hidden>
-          <button class="es-auth-back" type="button" data-auth-step="choose">← Назад к выбору</button>
-          <h3 tabindex="-1">Вход в кабинет</h3>
+        <div id="auth-signin">
+          <h3 tabindex="-1">Вход в личный кабинет</h3>
           <form id="login-form" novalidate>
             <div class="field"><label for="login">Ваш email или постоянный Ник</label><input id="login" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Email или Ник EUROPA SALE"></div>
             <div class="field"><label for="password">Пароль</label><div class="es-password-field"><input id="password" type="password" autocomplete="current-password"><button id="login-password-toggle" type="button" aria-controls="password" aria-pressed="false">Показать</button></div></div>
             <div class="login-actions"><button class="btn rose" id="login-submit" type="submit">Войти</button></div>
           </form>
           <div class="login-message" id="login-message" role="status" aria-live="polite"></div>
-          <button class="es-auth-back" type="button" data-auth-step="recover">Не помню пароль</button>
-        </div>
-        <div id="auth-first" hidden>
-          <button class="es-auth-back" type="button" data-auth-step="choose">← Назад к выбору</button>
-          <h3 tabindex="-1">Вы впервые на сайте</h3>
-          <div class="es-auth-options">
-            <div class="es-auth-option"><h3>Создать личный кабинет</h3><p>Если вы ещё не регистрировались, заполните короткую форму. Даже если ваши покупки уже есть в сверке, кабинет нужно создать отдельно.</p><a class="btn rose" href="#register">Зарегистрироваться →</a></div>
-            <div class="es-auth-option"><h3>Меня зарегистрировал администратор</h3><p>Если EUROPA SALE уже создал вам кабинет, получите письмо для установки своего пароля.</p><button class="btn soft" type="button" data-auth-step="setup">Получить письмо →</button></div>
-          </div>
+          <div class="es-auth-single-help"><button class="es-auth-back" type="button" data-auth-step="recover">Забыли пароль?</button></div>
+          <div class="es-auth-register-cta"><span>Нет личного кабинета?</span> <a href="#register">Зарегистрироваться →</a></div>
+          <div class="es-auth-registered"><span>Вас уже зарегистрировал администратор?</span> <button class="es-auth-textbutton" type="button" data-auth-step="setup">Установить пароль</button></div>
         </div>
         <div id="auth-email" hidden>
-          <button class="es-auth-back" id="auth-email-back" type="button" data-auth-step="first">← Назад</button>
+          <button class="es-auth-back" id="auth-email-back" type="button" data-auth-step="signin">← Назад ко входу</button>
           <h3 id="auth-email-title" tabindex="-1">Установить свой пароль</h3>
           <p class="es-auth-description" id="auth-email-description">Укажите email, который вы сообщили EUROPA SALE. Мы отправим ссылку для установки пароля.</p>
           <form id="auth-email-form">
@@ -2979,8 +3050,8 @@ html,body,body.account-mode,#view-account.active{background-color:#F8F3F1!import
             <fieldset id="es-ed-post-fields">
               <div class="es-ed-form-grid">
                 <div class="field"><label for="es-ed-kind">Вид публикации</label><select id="es-ed-kind"><option value="product">Вещь в фокусе</option><option value="look">Готовый образ / капсула</option><option value="sale">Распродажа</option></select></div>
-                <div class="field"><label for="es-ed-layout">Формат размещения</label><select id="es-ed-layout"><option value="square">Три карточки в ряд</option><option value="wide">Горизонтальная полоса</option></select></div>
-                <p class="es-ed-hint es-ed-wide es-layout-help">Формат применяется к этой публикации: карточки идут по три в ряд, а горизонтальная полоса занимает всю ширину раздела. На телефоне оба формата адаптируются под экран.</p>
+                <input type="hidden" id="es-ed-layout" value="wide">
+                <p class="es-ed-hint es-ed-wide es-layout-help">Все публикации отображаются горизонтально: фотография слева, информация справа — на компьютере и телефоне.</p>
                 <div class="field"><label for="es-ed-order">Порядок показа</label><input id="es-ed-order" type="number" min="0" max="10000" step="1" value="100" required></div>
                 <div class="field es-ed-wide"><label for="es-ed-post-title">Заголовок карточки *</label><input id="es-ed-post-title" maxlength="140" required></div>
                 <div class="field"><label for="es-ed-brand">Бренд или магазин</label><input id="es-ed-brand" maxlength="100"></div>
@@ -4708,14 +4779,14 @@ document.getElementById('login-form').addEventListener('submit',async e=>{
 // Separate sign-in, first visit and email recovery: never reuse the login field for email.
 let esAuthEmailBusy=false;
 function esAuthStep(step){
-  const panel={choose:'choose',signin:'signin',first:'first',setup:'email',recover:'email'}[step] || 'choose';
-  for(const name of ['choose','signin','first','email']) document.getElementById('auth-'+name).hidden=name!==panel;
+  const panel={signin:'signin',setup:'email',recover:'email'}[step] || 'signin';
+  for(const name of ['signin','email']) document.getElementById('auth-'+name).hidden=name!==panel;
   setLoginMessage('');
   if(panel==='email'){
     const recovery=step==='recover';
     document.getElementById('auth-email-title').textContent=recovery?'Восстановить пароль':'Установить свой пароль';
     document.getElementById('auth-email-description').textContent=recovery?'Укажите email, который использовали при регистрации. Мы отправим ссылку для смены пароля.':'Укажите email, который вы сообщили EUROPA SALE. Мы отправим ссылку для установки пароля.';
-    document.getElementById('auth-email-back').dataset.authStep=recovery?'signin':'first';
+    document.getElementById('auth-email-back').dataset.authStep='signin';
   }
   const heading=document.querySelector('#auth-'+panel+' > h3');
   if(heading) heading.focus();
@@ -6439,12 +6510,12 @@ supabaseClient.auth.onAuthStateChange((event, session)=>{
   // Layout metadata is stored in the existing body field: no database/API changes.
   // Older published posts have no marker and remain in the three-column layout.
   const WIDE_MARKER='[ES_EDITORIAL_LAYOUT_WIDE_V1]';
-  const getLayout=post=>String(post?.body||'').startsWith(WIDE_MARKER)?'wide':'square';
+  const getLayout=post=>'wide'; // All EDITORIAL posts use the same horizontal presentation; older stored content remains valid.
   const getBody=post=>{
     const body=String(post?.body||'');
     return body.startsWith(WIDE_MARKER)?body.slice(WIDE_MARKER.length).replace(/^\r?\n/,''):body;
   };
-  const encodeBody=(body,layout)=>layout==='wide'?WIDE_MARKER+'\n'+body:body;
+  const encodeBody=(body,layout)=>body; // Layout is display-only, not a stored property.
   const state={owner:'',generation:0,busy:false,loading:false,loaded:false,settings:null,settingsDirty:false,posts:[],offset:0,more:false,edit:null,photos:[],uploads:new Set(),dirty:false};
   let publicPosts=[],publicSettings={...defaults},publicOffset=0,publicMore=false,publicPending=false,publicRevision=0,publicLoaded=false;
   function currentAdmin(){
@@ -6549,7 +6620,7 @@ supabaseClient.auth.onAuthStateChange((event, session)=>{
     $('es-ed-list').innerHTML=state.posts.length?state.posts.map(p=>{
       const url=safePhoto(p.photos?.[0]?.url);
       return '<article class="es-ed-row">'+(url?'<img src="'+esc(url)+'" alt="'+esc(p.title)+'" loading="lazy">':'<div class="es-ed-thumb-empty" aria-label="Пока без фото"></div>')+
-        '<div><h4>'+esc(p.title)+'</h4><p>'+esc([p.published?'Опубликовано':'Черновик',names[p.kind],p.brand,'Формат: '+(getLayout(p)==='wide'?'Горизонтальная полоса':'Три карточки'),'Порядок: '+p.sort_order].filter(Boolean).join(' · '))+'</p></div><div class="es-ed-row-actions">'+
+        '<div><h4>'+esc(p.title)+'</h4><p>'+esc([p.published?'Опубликовано':'Черновик',names[p.kind],p.brand,'Формат: Горизонтальная полоса','Порядок: '+p.sort_order].filter(Boolean).join(' · '))+'</p></div><div class="es-ed-row-actions">'+
         '<button type="button" data-ed-edit="'+esc(p.id)+'">Редактировать</button><button type="button" data-ed-delete="'+esc(p.id)+'">Удалить</button></div></article>';
     }).join(''):'<p class="es-ed-hint">Карточек пока нет. Добавьте первую публикацию.</p>';
     $('es-ed-admin-more').hidden=!state.more;
